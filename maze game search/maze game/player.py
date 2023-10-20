@@ -1,5 +1,5 @@
 import pygame
-from pygame.locals import (K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ESCAPE, KEYDOWN, QUIT,)
+from pygame.locals import (K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ESCAPE, KEYDOWN, QUIT, K_w, K_a, K_s, K_d)
 
 class Player(pygame.sprite.Sprite):
     def __init__(self):
@@ -10,13 +10,13 @@ class Player(pygame.sprite.Sprite):
         self.rect.center = (300, 300)
 
     def update(self, key):
-        if key[K_UP]:
+        if key[K_w]:
             self.rect.move_ip(0, -5)
-        if key[K_DOWN]:
+        if key[K_s]:
             self.rect.move_ip(0, 5)
-        if key[K_LEFT]:
+        if key[K_a]:
             self.rect.move_ip(-5, 0)
-        if key[K_RIGHT]:
+        if key[K_d]:
             self.rect.move_ip(5, 0)
 
 
