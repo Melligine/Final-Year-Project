@@ -1,0 +1,21 @@
+import pygame
+from pygame.locals import (K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ESCAPE, KEYDOWN, QUIT,)
+
+class Player(pygame.sprite.Sprite):
+    def __init__(self):
+        pygame.sprite.Sprite.__init__(self)
+        self.surf = pygame.Surface((75, 25))
+        self.surf.fill((255, 255, 255))
+        self.rect = self.surf.get_rect()
+        self.rect.center = (300, 300)
+
+    def update(self, key):
+        if key[K_UP]:
+            self.rect.move_ip(0, -5)
+        if key[K_DOWN]:
+            self.rect.move_ip(0, 5)
+        if key[K_LEFT]:
+            self.rect.move_ip(-5, 0)
+        if key[K_RIGHT]:
+            self.rect.move_ip(5, 0)
+
