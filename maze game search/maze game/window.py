@@ -5,8 +5,10 @@ pygame.init()
 
 Pink = (194, 17, 144)
 player = Player()
+Width = 600
+Height = 600
 
-screen = pygame.display.set_mode((600, 600))
+screen = pygame.display.set_mode((Width, Height))
 
 running = True
 while running:
