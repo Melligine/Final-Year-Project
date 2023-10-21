@@ -11,13 +11,13 @@ class Player(pygame.sprite.Sprite):
 
     def update(self, key):
         if key[K_w]:
-            self.rect.move_ip(0, -5)
+            self.rect.move_ip(0, -1)
         if key[K_s]:
-            self.rect.move_ip(0, 5)
+            self.rect.move_ip(0, 1)
         if key[K_a]:
-            self.rect.move_ip(-5, 0)
+            self.rect.move_ip(-1, 0)
         if key[K_d]:
-            self.rect.move_ip(5, 0)
+            self.rect.move_ip(1, 0)
 
 
         if self.rect.top < 0:
