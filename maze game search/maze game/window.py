@@ -27,7 +27,7 @@ while running:
             x = Row * (Line)
             y = Column * (Line) 
             if char == '#':
-                pygame.draw.rect(screen, Blue, (x, y, Line, Line))
+                pygame.draw.rect(screen, Blue, (y, x, Line, Line))
             Column += 1
         Row += 1
     
