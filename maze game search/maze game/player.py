@@ -1,6 +1,8 @@
 import pygame
 from pygame.locals import (K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ESCAPE, KEYDOWN, QUIT, K_w, K_a, K_s, K_d)
+from smallMap import SmallMap
 
+smallMap = SmallMap()
 class Player(pygame.sprite.Sprite):
     def __init__(self):
         pygame.sprite.Sprite.__init__(self)
@@ -29,4 +31,17 @@ class Player(pygame.sprite.Sprite):
         if self.rect.right > 600:
              self.rect.right = 600
 
-
+        corner1 = smallMap.wall_collision(self.rect.x, self.rect.y)
+        corner2 = smallMap.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y)
+        corner3 = smallMap.wall_collision(self.rect.x, self.rect.y + self.rect.height - 1)
+        corner4 = smallMap.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y + self.rect.height - 1)
+        
+        if corner1 or corner2 or corner3 or corner4:
+            if key[K_w]:
+                self.rect.move_ip(0, 1)
+            if key[K_s]:
+                self.rect.move_ip(0, -1)
+            if key[K_a]:
+                self.rect.move_ip(1, 0)
+            if key[K_d]:
+                self.rect.move_ip(-1, 0)
