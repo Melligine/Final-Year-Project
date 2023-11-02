@@ -9,7 +9,7 @@ class Player(pygame.sprite.Sprite):
         self.surf = pygame.Surface((25, 25))
         self.surf.fill((255, 255, 255))
         self.rect = self.surf.get_rect()
-        self.rect.center = (300, 300)
+        self.rect.center = (540, 540)
 
     def update(self, key):
         if key[K_w]:
