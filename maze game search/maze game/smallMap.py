@@ -5,11 +5,11 @@ class SmallMap:
     def __init__(self):
         self.small_maze = [
             "###############",
-            "#0000000#00000#",
+            "#F000000#00000#",
             "#######0###0#0#",
             "#0#0000000#0#0#",
             "#0#0#######0#0#",
-            "#0#0000000#0#0#",
+            "#0#0#0000000#0#",
             "#0#0#######0#0#",
             "#0#000000000#0#",
             "#0#########0#0#",
@@ -17,9 +17,11 @@ class SmallMap:
             "#0######0####0#",
             "#000000#0000#0#",
             "####0#0##0###0#",
-            "#0000#00000000#",
+            "#0000#0000000S#",
             "###############"
         ]
+        self.finish = None
+        self.start = None
     
     Line = 40
 
@@ -39,3 +41,18 @@ class SmallMap:
             return self.small_maze[y // self.Line][x // self.Line] == '#'
 
         return False
+    
+    def start_point(self, x, y):
+        Row = 0
+        for line in (self.small_maze): 
+            Column = 0
+            for char in (line):
+                x = Row * (Line)
+                y = Column * (Line)
+                if char == 'F':
+                    self.finish = (x,y)
+                if char == 'S':
+                    self.start = (x,y)
+            Column += 1
+        Row += 1
+
