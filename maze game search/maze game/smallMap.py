@@ -50,9 +50,9 @@ class SmallMap:
                 x = Row * (Line)
                 y = Column * (Line)
                 if char == 'F':
-                    self.finish = (x,y)
+                    self.finish = (x, y)
                 if char == 'S':
-                    self.start = (x,y)
+                    self.start = (x, y)
             Column += 1
         Row += 1
 
