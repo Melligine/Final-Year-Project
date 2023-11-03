@@ -15,6 +15,7 @@ class BFS_Search:
         queue = [self.start]
         self.start, self.finish = smallMap.start_point(self.maze)
         parents = {}
+        directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]
 
         while queue:
             currCell = queue.pop(0)
@@ -24,3 +25,10 @@ class BFS_Search:
                 while currCell != self.maze:
                     path.append = currCell
                     currCell = parents[currCell]
+            for direction in directions:
+                if smallMap.small_maze[currCell][direction] == True:
+                    childCell = (currCell[0] + directions[direction][0], 
+                                 currCell[1] + directions[direction][1])
+                    queue.append(childCell)
+                    explored.append(childCell)
+                    parents[childCell] = currCell
