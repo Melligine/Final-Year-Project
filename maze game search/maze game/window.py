@@ -1,6 +1,8 @@
 import pygame
 from player import Player
 from smallMap import SmallMap
+from BFS_search import BFS_Search
+from pygame.locals import (K_1, K_2, K_3, K_4, K_5, KEYDOWN)
 
 pygame.init()
 
@@ -12,12 +14,19 @@ Width = 600
 Height = 600
 Line = 40
 screen = pygame.display.set_mode((Width, Height))
+maze = smallMap.small_maze
+BFS_search = BFS_Search()
 
 running = True
+bfs_search = False
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        if event.type == KEYDOWN:
+            if event.key == K_1:
+                bfs_search = True
     screen.fill(Pink)
 
     Row = 0

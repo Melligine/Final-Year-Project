@@ -42,7 +42,7 @@ class SmallMap:
 
         return False
     
-    def start_point(self, x, y):
+    def start_point(self):
         Row = 0
         for line in (self.small_maze): 
             Column = 0
@@ -53,6 +53,7 @@ class SmallMap:
                     self.finish = (x, y)
                 if char == 'S':
                     self.start = (x, y)
-            Column += 1
-        Row += 1
+                Column += 1
+            Row += 1
+        return self.start, self.finish
 
