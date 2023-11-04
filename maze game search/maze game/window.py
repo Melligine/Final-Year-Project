@@ -10,6 +10,7 @@ Pink = (194, 17, 144)
 Blue = (0, 166, 255)
 player = Player()
 smallMap = SmallMap()
+smallMap.start_point()
 Width = 600
 Height = 600
 Line = 40
@@ -27,6 +28,14 @@ while running:
         if event.type == KEYDOWN:
             if event.key == K_1:
                 bfs_search = True
+                if bfs_search:
+                    smallMap.start_point()
+                    BFS_search.start = smallMap.start
+                    BFS_search.finish = smallMap.finish
+                    BFS_search.bfs_Search()
+                    bfs_search = False
+
+
     screen.fill(Pink)
 
     Row = 0
@@ -41,7 +50,13 @@ while running:
         Row += 1
     
     key = pygame.key.get_pressed()
-    player.update(key)
+
+    if bfs_search:
+        BFS_search.bfs_Search()
+        player_position = BFS_search.finish
+    else:
+        player.update(key)
+        player_position = player.rect.center
 
     screen.blit(player.surf, player.rect)
     
