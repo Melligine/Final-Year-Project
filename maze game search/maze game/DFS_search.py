@@ -1,0 +1,39 @@
+from smallMap import SmallMap
+from player import Player
+
+player = Player()
+smallMap = SmallMap()
+
+class DFS_Search:
+    def __init__(self):
+        self.start = None
+        self.finish = None
+
+    def dfs_Search(self):
+        explored = set()
+        queue = [self.start]
+        parents = {}
+        directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]
+
+        while queue:
+            currCell = queue.pop()
+
+            if currCell == self.finish:
+                path = []
+                while currCell != self.start:
+                    path.append(currCell)
+                    currCell = parents[currCell]
+                path.reverse()
+                print("Path found:", path)
+                break
+
+            for direction in directions:
+                childCell = (currCell[0] + direction[0], 
+                             currCell[1] + direction[1])
+
+                if childCell not in explored:
+                    queue.append(childCell)
+                    explored.add(childCell)
+                    parents[childCell] = currCell
+            
+        self.start, self.finish = smallMap.start_point()
