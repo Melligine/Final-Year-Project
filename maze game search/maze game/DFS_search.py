@@ -11,12 +11,14 @@ class DFS_Search:
 
     def dfs_Search(self):
         explored = set()
-        queue = [self.start]
+        stack = [(self.start, [])]
         parents = {}
         directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]
 
-        while queue:
-            currCell = queue.pop()
+        while stack:
+            currCell, path = stack.pop()
+            print("Current Cell:", currCell)
+            
 
             if currCell == self.finish:
                 path = []
@@ -32,7 +34,7 @@ class DFS_Search:
                              currCell[1] + direction[1])
 
                 if childCell not in explored:
-                    queue.append(childCell)
+                    stack.append((childCell, path + [currCell]))
                     explored.add(childCell)
                     parents[childCell] = currCell
             

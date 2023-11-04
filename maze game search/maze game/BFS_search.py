@@ -14,6 +14,7 @@ class BFS_Search:
         queue = [self.start]
         parents = {}
         directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]
+        simplified_path = []
 
         while queue:
             currCell = queue.pop(0)
@@ -24,7 +25,11 @@ class BFS_Search:
                     path.append(currCell)
                     currCell = parents[currCell]
                 path.reverse()
-                print("Path found:", path)
+                for location in path:
+                    x, y = location
+                    if x % 20 == 0 and y % 20 == 0:
+                        simplified_path.append(location)
+                print("Filtered Path:", simplified_path)
                 break
 
             for direction in directions:

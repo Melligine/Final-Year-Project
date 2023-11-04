@@ -31,21 +31,10 @@ while running:
         if event.type == KEYDOWN:
             if event.key == K_1:
                 bfs_search = True
-                if bfs_search:
-                    smallMap.start_point()
-                    BFS_search.start = smallMap.start
-                    BFS_search.finish = smallMap.finish
-                    BFS_search.bfs_Search()
-                    bfs_search = False
-            if event.key == K_2:
-                bfs_search = True
-                if dfs_search:
-                    smallMap.start_point()
-                    DFS_search.start = smallMap.start
-                    DFS_search.finish = smallMap.finish
-                    DFS_search.dfs_Search()
-                    dfs_search = False
-
+                dfs_search = False
+            elif event.key == K_2:
+                dfs_search = True
+                bfs_search = False
 
     screen.fill(Pink)
 
@@ -63,11 +52,19 @@ while running:
     key = pygame.key.get_pressed()
 
     if bfs_search:
+        smallMap.start_point()
+        BFS_search.start = smallMap.start
+        BFS_search.finish = smallMap.finish
         BFS_search.bfs_Search()
-        player_position = BFS_search.finish
+        bfs_search = False
+        player_position = player.rect.center
     elif dfs_search:
+        smallMap.start_point()
+        DFS_search.start = smallMap.start
+        DFS_search.finish = smallMap.finish
         DFS_search.dfs_Search()
-        player_position = DFS_search.finish
+        dfs_search = False
+        player_position = player.rect.center
     else:
         player.update(key)
         player_position = player.rect.center
