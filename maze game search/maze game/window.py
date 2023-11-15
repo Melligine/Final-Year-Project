@@ -55,9 +55,13 @@ while running:
         smallMap.start_point()
         BFS_search.start = smallMap.start
         BFS_search.finish = smallMap.finish
-        BFS_search.bfs_Search()
+        path = BFS_search.bfs_Search()
         bfs_search = False
-        player_position = player.rect.center
+        for position in path:
+            player.rect.center = position
+            screen.blit(player.surf, player.rect)
+            pygame.display.flip()
+            pygame.time.delay(10)
     elif dfs_search:
         smallMap.start_point()
         DFS_search.start = smallMap.start
@@ -67,7 +71,6 @@ while running:
         player_position = player.rect.center
     else:
         player.update(key)
-        player_position = player.rect.center
 
     screen.blit(player.surf, player.rect)
     
