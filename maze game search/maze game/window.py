@@ -58,6 +58,7 @@ while running:
         bfs_path = BFS_search.bfs_Search()
         bfs_search = False
         for position in bfs_path:
+            screen.fill(Pink, player.rect)
             player.rect.center = position
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
@@ -69,6 +70,7 @@ while running:
         dfs_path = DFS_search.dfs_Search()
         dfs_search = False
         for position in dfs_path:
+            screen.fill(Pink, player.rect)
             player.rect.center = position
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
