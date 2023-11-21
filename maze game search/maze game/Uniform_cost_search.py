@@ -11,7 +11,7 @@ class Uniform_Cost_Search:
 
     def uniform_cost_Search(self):
         explored = set()
-        heap = [0, self.start]
+        heap = [(0, self.start)]
         parents = {}
         directions = [(1, 0), (0, 1), (0, -1), (-1, 0)]
         path = []
@@ -33,7 +33,7 @@ class Uniform_Cost_Search:
                 if not smallMap.wall_collision(childCell[0], childCell[1]):
                     if childCell not in explored:
                         new_cost = cost + 1
-                        heap.append(new_cost, childCell)
+                        heap.append((new_cost, childCell))
                         explored.add(childCell)
                         parents[childCell] = currCell
             

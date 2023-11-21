@@ -89,13 +89,13 @@ while running:
         Uniform_cost_search.start = smallMap.start
         Uniform_cost_search.finish = smallMap.finish
         uniform_cost_path = Uniform_cost_search.uniform_cost_Search()
-        uniform_cost_path = False
         for position in uniform_cost_path:
             screen.fill(Pink, player.rect)
             player.rect.center = position
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
             pygame.time.delay(10)
+        uniform_cost_path = False
     else:
         player.update(key)
 
