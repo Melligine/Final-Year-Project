@@ -8,3 +8,33 @@ class Uniform_Cost_Search:
     def __init__(self):
         self.start = None
         self.finish = None
+
+    def uniform_cost_Search(self):
+        explored = set()
+        heap = [0, self.start]
+        parents = {}
+        directions = [(1, 0), (0, 1), (0, -1), (-1, 0)]
+        path = []
+
+        while heap:
+            cost, currCell = heap.pop(0)
+
+            if currCell == self.finish:
+                while currCell != self.start:
+                    path.append(currCell)
+                    currCell = parents[currCell]
+                path.reverse()
+                return path
+
+            for direction in directions:
+                childCell = (currCell[0] + direction[0], 
+                             currCell[1] + direction[1])
+
+                if not smallMap.wall_collision(childCell[0], childCell[1]):
+                    if childCell not in explored:
+                        new_cost = cost + 1
+                        heap.append(new_cost, childCell)
+                        explored.add(childCell)
+                        parents[childCell] = currCell
+            
+        self.start, self.finish = smallMap.start_point()
