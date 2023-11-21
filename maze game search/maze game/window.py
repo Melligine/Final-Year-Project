@@ -3,6 +3,7 @@ from player import Player
 from smallMap import SmallMap
 from BFS_search import BFS_Search
 from DFS_search import DFS_Search
+from Uniform_cost_search import Uniform_Cost_Search
 from pygame.locals import (K_1, K_2, K_3, K_4, K_5, KEYDOWN)
 
 pygame.init()
@@ -19,10 +20,11 @@ screen = pygame.display.set_mode((Width, Height))
 maze = smallMap.small_maze
 BFS_search = BFS_Search()
 DFS_search = DFS_Search()
-
+Uniform_cost_search = Uniform_Cost_Search()
 running = True
 bfs_search = False
 dfs_search = False
+uniform_cost_search = False
 
 while running:
     for event in pygame.event.get():
@@ -32,9 +34,16 @@ while running:
             if event.key == K_1:
                 bfs_search = True
                 dfs_search = False
+                uniform_cost_search = False
             elif event.key == K_2:
                 dfs_search = True
                 bfs_search = False
+                uniform_cost_search = False
+            elif event.key == K_3:
+                uniform_cost_search = True
+                dfs_search = False
+                bfs_search = False
+            
 
     screen.fill(Pink)
 
@@ -70,6 +79,18 @@ while running:
         dfs_path = DFS_search.dfs_Search()
         dfs_search = False
         for position in dfs_path:
+            screen.fill(Pink, player.rect)
+            player.rect.center = position
+            screen.blit(player.surf, player.rect)
+            pygame.display.flip()
+            pygame.time.delay(10)
+    elif uniform_cost_search:
+        smallMap.start_point()
+        Uniform_cost_search.start = smallMap.start
+        Uniform_cost_search.finish = smallMap.finish
+        uniform_cost_path = Uniform_cost_search.uniform_cost_Search()
+        uniform_cost_path = False
+        for position in uniform_cost_path:
             screen.fill(Pink, player.rect)
             player.rect.center = position
             screen.blit(player.surf, player.rect)
