@@ -56,4 +56,4 @@ class SmallMap:
         return self.start, self.finish
     
     def tile_cost(self, x, y):
-        return int(self.small_maze[y][x])
+        return int(self.small_maze[y // self.Line][x // self.Line])
