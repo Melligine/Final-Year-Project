@@ -1,5 +1,6 @@
 from smallMap import SmallMap
 from player import Player
+import heapq
 
 player = Player()
 smallMap = SmallMap()
@@ -17,7 +18,7 @@ class Uniform_Cost_Search:
         path = []
 
         while heap:
-            cost, currCell = heap.pop(0)
+            cost, currCell = heapq.heappop(heap)
 
             if currCell == self.finish:
                 while currCell != self.start:
