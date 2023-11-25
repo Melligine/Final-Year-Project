@@ -57,6 +57,6 @@ class SmallMap:
         return self.start, self.finish
     
     def tile_cost(self, x, y):
-        cell_value = int(self.small_maze[y // self.Line][x // self.Line])
+        cell_value = self.small_maze[y // self.Line][x // self.Line]
         cost_values = dict([('0', 0), ('1', 1), ('2', 2), ('3', 3), ('4', 4), ('5', 5)])
         return cost_values.get(cell_value, default_cost_value)
