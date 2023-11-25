@@ -23,7 +23,7 @@ class Uniform_Cost_Search:
             if currCell == self.finish:
                 while currCell != self.start:
                     path.append(currCell)
-                    currCell = parents[currCell]
+                    cost, currCell = parents[currCell]
                 path.reverse()
                 return path
 
@@ -36,6 +36,6 @@ class Uniform_Cost_Search:
                         new_cost = cost + 1
                         heap.append((new_cost, childCell))
                         explored.add(childCell)
-                        parents[childCell] = currCell
+                        parents[childCell] = new_cost, currCell
             
         self.start, self.finish = smallMap.start_point()
