@@ -33,7 +33,7 @@ class Uniform_Cost_Search:
 
                 if not smallMap.wall_collision(childCell[0], childCell[1]):
                     if childCell not in explored:
-                        total_cost = cost + 1
+                        total_cost = cost + int(smallMap.tile_cost(childCell[0], childCell[1]))
                         heap.append((total_cost, childCell))
                         explored.add(childCell)
                         parents[childCell] = total_cost, currCell
