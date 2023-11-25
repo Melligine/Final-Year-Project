@@ -37,6 +37,7 @@ class BFS_Search:
                         parents[childCell] = currCell
             
         self.start, self.finish = smallMap.start_point()
+        return explored
         
 
 
