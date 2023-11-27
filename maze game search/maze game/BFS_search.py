@@ -3,6 +3,7 @@ from player import Player
 
 player = Player()
 smallMap = SmallMap()
+Line = 40
 
 class BFS_Search:
     def __init__(self):
