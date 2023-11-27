@@ -67,8 +67,10 @@ while running:
         bfs_path = BFS_search.bfs_Search()
         bfs_search = False
         for position in bfs_path:
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
             screen.fill(Pink, player.rect)
-            player.rect.center = position
+            player.rect.center = (block_centre_x, block_centre_y)
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
             pygame.time.delay(10)
@@ -79,8 +81,10 @@ while running:
         dfs_path = DFS_search.dfs_Search()
         dfs_search = False
         for position in dfs_path:
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
             screen.fill(Pink, player.rect)
-            player.rect.center = position
+            player.rect.center = (block_centre_x, block_centre_y)
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
             pygame.time.delay(10)
@@ -91,8 +95,10 @@ while running:
         uniform_cost_path = Uniform_cost_search.uniform_cost_Search()
         uniform_cost_search = False
         for position in uniform_cost_path:
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
             screen.fill(Pink, player.rect)
-            player.rect.center = position
+            player.rect.center = (block_centre_x, block_centre_y)
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
             pygame.time.delay(10)
