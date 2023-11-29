@@ -73,7 +73,7 @@ while running:
             player.rect.center = (block_centre_x, block_centre_y)
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
-            pygame.time.delay(10)
+            pygame.time.delay(100)
     elif dfs_search:
         smallMap.start_point()
         DFS_search.start = smallMap.start
