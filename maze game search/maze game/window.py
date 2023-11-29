@@ -5,6 +5,7 @@ from BFS_search import BFS_Search
 from DFS_search import DFS_Search
 from Uniform_cost_search import Uniform_Cost_Search
 from pygame.locals import (K_1, K_2, K_3, K_4, K_5, KEYDOWN)
+from A_Star_search import A_Star_Search
 
 pygame.init()
 
@@ -21,6 +22,7 @@ maze = smallMap.small_maze
 BFS_search = BFS_Search()
 DFS_search = DFS_Search()
 Uniform_cost_search = Uniform_Cost_Search()
+A_star_search = A_Star_Search()
 running = True
 bfs_search = False
 dfs_search = False
@@ -35,12 +37,20 @@ while running:
                 bfs_search = True
                 dfs_search = False
                 uniform_cost_search = False
+                a_star_search = False
             elif event.key == K_2:
                 dfs_search = True
                 bfs_search = False
                 uniform_cost_search = False
+                a_star_search = False
             elif event.key == K_3:
                 uniform_cost_search = True
+                dfs_search = False
+                bfs_search = False
+                a_star_search = False
+            elif event.key == K_4:
+                a_star_search = True
+                uniform_cost_search = False
                 dfs_search = False
                 bfs_search = False
             
