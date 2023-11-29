@@ -10,6 +10,17 @@ class A_Star_Search:
         self.start = None
         self.finish = None
 
+    def manhattan_heuristic_function(self, currCell):
+        x = currCell[0] - self.finish[0]
+        y = currCell[1] - self.finish[1]
+        
+        if x > 0:
+            return x + y
+        elif y > 0:
+            return -x + y
+        else:
+            return -x - y
+
     def a_star_Search(self):
         explored = set()
         heap = [(0, self.start)]
