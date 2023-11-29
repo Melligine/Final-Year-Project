@@ -87,7 +87,7 @@ while running:
             player.rect.center = (block_centre_x, block_centre_y)
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
-            pygame.time.delay(10)
+            pygame.time.delay(100)
     elif uniform_cost_search:
         smallMap.start_point()
         Uniform_cost_search.start = smallMap.start
