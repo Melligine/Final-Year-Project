@@ -12,30 +12,34 @@ class DFS_Search:
 
     def dfs_Search(self):
         explored = set()
-        stack = [self.start]
+        stack = [(self.start[0] // Line, self.start[1] // Line)]
         parents = {}
         directions = [(1, 0), (0, 1), (0, -1), (-1, 0)]
         path = []
+        path_pos = []
 
         while stack:
             currCell = stack.pop()
 
-            if currCell == self.finish:
-                while currCell != self.start:
-                    path.append(currCell)
-                    currCell = parents[currCell]
-                path.reverse()
-                return path
+            if currCell == (self.finish[0] // Line, self.finish[1] // Line):
+                for x, y in path:
+                    path_pos.append((x * Line + Line // 2, y * Line + Line // 2))
+                return path_pos
 
-            for direction in directions:
-                childCell = (currCell[0] + direction[0], 
-                             currCell[1] + direction[1])
+            if currCell not in explored:
+                explored.add(currCell)
 
-                if not smallMap.wall_collision(childCell[0], childCell[1]):
-                    if childCell not in explored:
-                        stack.append(childCell)
-                        explored.add(childCell)
-                        parents[childCell] = currCell
-            
+                for direction in directions:
+                    childCell = (currCell[0] + direction[0], 
+                                 currCell[1] + direction[1])
+                    childCell_pos = (childCell[0] * Line, 
+                                     childCell[1] * Line)
+
+                    if not smallMap.wall_collision(childCell_pos[0], childCell_pos[1]):
+                        if childCell not in explored:
+                            stack.append(childCell)
+                            parents[childCell] = currCell
+                            path.append(childCell)
+
         self.start, self.finish = smallMap.start_point()
         return explored
