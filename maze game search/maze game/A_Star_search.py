@@ -20,6 +20,11 @@ class A_Star_Search:
             return -x + y
         else:
             return -x - y
+        
+    def euclidean_heuristic_function(self, currCell):
+        x = currCell[0] - self.finish[0]
+        y = currCell[1] - self.finish[1]
+        return ((x * x) + (y * y)) ** 0.5
 
     def a_star_Search(self):
         explored = set()
