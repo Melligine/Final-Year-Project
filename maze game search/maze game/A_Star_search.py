@@ -27,7 +27,7 @@ class A_Star_Search:
         y = currCell[1] - self.finish[1]
         return ((x * x) + (y * y)) ** 0.5
 
-    def a_star_Search(self):
+    def a_star_Search(self, heuristic_function):
         explored = set()
         heap = [(0, self.start)]
         parents = {}
@@ -50,7 +50,9 @@ class A_Star_Search:
 
                 if not smallMap.wall_collision(childCell[0], childCell[1]):
                     if childCell not in explored:
-                        total_cost = cost + int(smallMap.tile_cost(childCell[0], childCell[1]))
+                        g_cost = cost + int(smallMap.tile_cost(childCell[0], childCell[1]))
+                        h_cost = heuristic_function(childCell)
+                        total_cost = g_cost + h_cost
                         heap.append((total_cost, childCell))
                         explored.add(childCell)
                         parents[childCell] = total_cost, currCell
