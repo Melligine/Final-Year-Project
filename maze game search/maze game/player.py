@@ -1,6 +1,6 @@
 import pygame
 from pygame.locals import (K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ESCAPE, KEYDOWN, QUIT, K_w, K_a, K_s, K_d)
-from smallMap import SmallMap
+from Maps import SmallMap
 
 smallMap = SmallMap()
 class Player(pygame.sprite.Sprite):

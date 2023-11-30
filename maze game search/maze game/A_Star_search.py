@@ -1,4 +1,4 @@
-from smallMap import SmallMap
+from Maps import SmallMap
 from player import Player
 import heapq
 

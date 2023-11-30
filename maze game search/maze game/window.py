@@ -1,6 +1,6 @@
 import pygame
 from player import Player
-from smallMap import SmallMap
+from Maps import SmallMap
 from BFS_search import BFS_Search
 from DFS_search import DFS_Search
 from Uniform_cost_search import Uniform_Cost_Search
