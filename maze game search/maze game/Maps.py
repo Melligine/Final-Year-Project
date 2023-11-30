@@ -7,9 +7,8 @@ class SmallMap:
         self.start = None
         self.Line = 40
     
-    def map_init(self):
-
-        self.small_maze = [
+    def small_maze(self):
+        self.maze = [
            "###############",
             "#F151431#21425#",
             "#5#####2###2#2#",
@@ -26,8 +25,8 @@ class SmallMap:
             "#123435552141S#",
             "###############"
         ]
-
-        self.medium_maze = [
+    def medium_maze(self):
+        self.maze = [
             "####################",
             "#F43312541111321244#",
             "#####3#4#2######2#2#",
@@ -50,7 +49,8 @@ class SmallMap:
             "####################"
         ]
 
-        self.large_maze = [
+    def large_maze(self):
+        self.maze = [
             "##############################",
             "#F#41252312415523412412312412#",
             "#5##########################2#",
