@@ -6,6 +6,8 @@ class SmallMap:
         self.finish = None
         self.start = None
         self.Line = 40
+    
+    def map_init(self):
 
         self.small_maze = [
            "###############",
