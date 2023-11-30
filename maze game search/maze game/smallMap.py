@@ -1,9 +1,12 @@
 
-Line = 40
 default_cost_value = 0
 
 class SmallMap:
     def __init__(self):
+        self.finish = None
+        self.start = None
+        self.Line = 40
+
         self.small_maze = [
            "###############",
             "#F151431#21425#",
@@ -77,10 +80,6 @@ class SmallMap:
             "#5#5212321323432123435552141S#",
             "##############################"
         ]
-        self.finish = None
-        self.start = None
-    
-    Line = 40
 
     def wall_collision(self, x, y):
         Column = 0
@@ -102,8 +101,8 @@ class SmallMap:
         for line in (self.small_maze): 
             Column = 0
             for char in (line):
-                x = Row * (Line)
-                y = Column * (Line)
+                x = Row * (self.Line)
+                y = Column * (self.Line)
                 if char == 'F':
                     self.finish = (x, y)
                 if char == 'S':
