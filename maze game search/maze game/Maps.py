@@ -1,9 +1,11 @@
-Line = 40
-default_cost_value = 0
 
 class Map:
     def __init__(self):
+        self.finish = None
+        self.start = None
+        self.Line = 40
         self.small_maze = [
+
            "###############",
             "#F151431#21425#",
             "#5#####2###2#2#",
@@ -76,10 +78,6 @@ class Map:
             "#5#5212321323432123435552141S#",
             "##############################"
         ]
-        self.finish = None
-        self.start = None
-    
-    Line = 40
 
     def wall_collision(self, x, y):
         Column = 0
@@ -98,11 +96,11 @@ class Map:
     
     def start_point(self):
         Row = 0
-        for line in (self.small_maze): 
+        for self.line in (self.small_maze): 
             Column = 0
-            for char in (line):
-                x = Row * (Line)
-                y = Column * (Line)
+            for char in (self.line):
+                x = Row * (self.Line)
+                y = Column * (self.Line)
                 if char == 'F':
                     self.finish = (x, y)
                 if char == 'S':
@@ -114,4 +112,4 @@ class Map:
     def tile_cost(self, x, y):
         cell_value = self.small_maze[y // self.Line][x // self.Line]
         cost_values = dict([('0', 0), ('1', 1), ('2', 2), ('3', 3), ('4', 4), ('5', 5)])
-        return cost_values.get(cell_value, default_cost_value)
+        return cost_values.get(cell_value, 0)
