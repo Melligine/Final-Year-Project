@@ -1,10 +1,10 @@
 import pygame
 from player import Player
-from Maps import SmallMap
+from Maps import Map
 from BFS_search import BFS_Search
 from DFS_search import DFS_Search
 from Uniform_cost_search import Uniform_Cost_Search
-from pygame.locals import (K_1, K_2, K_3, K_4, K_5, KEYDOWN)
+from pygame.locals import (K_1, K_2, K_3, K_4, K_5, KEYDOWN, K_i, K_o, K_p)
 from A_Star_search import A_Star_Search
 
 pygame.init()
@@ -12,13 +12,13 @@ pygame.init()
 Pink = (194, 17, 144)
 Blue = (0, 166, 255)
 player = Player()
-smallMap = SmallMap()
-smallMap.start_point()
+map = Map()
+map.start_point()
 Width = 600
 Height = 600
 Line = 40
 screen = pygame.display.set_mode((Width, Height))
-maze = smallMap.small_maze
+maze = map.small_maze
 BFS_search = BFS_Search()
 DFS_search = DFS_Search()
 Uniform_cost_search = Uniform_Cost_Search()
@@ -58,7 +58,7 @@ while running:
     screen.fill(Pink)
 
     Row = 0
-    for line in (smallMap.small_maze): 
+    for line in (map.small_maze): 
         Column = 0
         for char in (line):
             x = Row * (Line)
@@ -71,9 +71,9 @@ while running:
     key = pygame.key.get_pressed()
 
     if bfs_search:
-        smallMap.start_point()
-        BFS_search.start = smallMap.start
-        BFS_search.finish = smallMap.finish
+        map.start_point()
+        BFS_search.start = map.start
+        BFS_search.finish = map.finish
         bfs_path = BFS_search.bfs_Search()
         bfs_search = False
         for position in bfs_path:
@@ -85,9 +85,9 @@ while running:
             pygame.display.flip()
             pygame.time.delay(100)
     elif dfs_search:
-        smallMap.start_point()
-        DFS_search.start = smallMap.start
-        DFS_search.finish = smallMap.finish
+        map.start_point()
+        DFS_search.start = map.start
+        DFS_search.finish = map.finish
         dfs_path = DFS_search.dfs_Search()
         dfs_search = False
         for position in dfs_path:
@@ -99,9 +99,9 @@ while running:
             pygame.display.flip()
             pygame.time.delay(100)
     elif uniform_cost_search:
-        smallMap.start_point()
-        Uniform_cost_search.start = smallMap.start
-        Uniform_cost_search.finish = smallMap.finish
+        map.start_point()
+        Uniform_cost_search.start = map.start
+        Uniform_cost_search.finish = map.finish
         uniform_cost_path = Uniform_cost_search.uniform_cost_Search()
         uniform_cost_search = False
         for position in uniform_cost_path:

@@ -1,8 +1,8 @@
-from Maps import SmallMap
+from Maps import Map
 from player import Player
 
 player = Player()
-smallMap = SmallMap()
+smallMap = Map()
 Line = 40
 
 class DFS_Search:

@@ -1,9 +1,9 @@
-from Maps import SmallMap
+from Maps import Map
 from player import Player
 import heapq
 
 player = Player()
-smallMap = SmallMap()
+smallMap = Map()
 Line = 40
 
 class Uniform_Cost_Search:

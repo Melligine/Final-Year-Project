@@ -1,7 +1,7 @@
 Line = 40
 default_cost_value = 0
 
-class SmallMap:
+class Map:
     def __init__(self):
         self.small_maze = [
            "###############",
