@@ -11,6 +11,7 @@ pygame.init()
 
 Pink = (194, 17, 144)
 Blue = (0, 166, 255)
+Green = (0, 255, 0)
 player = Player()
 map = Map()
 map.start_point()
@@ -79,7 +80,7 @@ while running:
         for position in bfs_path:
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
-            screen.fill(Pink, player.rect)
+            screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
@@ -93,7 +94,7 @@ while running:
         for position in dfs_path:
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
-            screen.fill(Pink, player.rect)
+            screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
@@ -107,11 +108,11 @@ while running:
         for position in uniform_cost_path:
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
-            screen.fill(Pink, player.rect)
+            screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
-            pygame.time.delay(10)
+            pygame.time.delay(5)
     else:
         player.update(key)
 
