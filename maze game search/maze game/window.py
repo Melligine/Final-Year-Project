@@ -4,7 +4,7 @@ from Maps import Map
 from BFS_search import BFS_Search
 from DFS_search import DFS_Search
 from Uniform_cost_search import Uniform_Cost_Search
-from pygame.locals import (K_1, K_2, K_3, K_4, K_5, KEYDOWN, K_i, K_o, K_p)
+from pygame.locals import (K_1, K_2, K_3, K_4, K_5, KEYDOWN, K_i, K_o, K_p, K_0)
 from A_Star_search import A_Star_Search
 
 pygame.init()
@@ -28,6 +28,7 @@ running = True
 bfs_search = False
 dfs_search = False
 uniform_cost_search = False
+bfs_optimal_search = False
 
 while running:
     for event in pygame.event.get():
@@ -39,18 +40,28 @@ while running:
                 dfs_search = False
                 uniform_cost_search = False
                 a_star_search = False
+                bfs_optimal_search = False
             elif event.key == K_2:
                 dfs_search = True
                 bfs_search = False
                 uniform_cost_search = False
                 a_star_search = False
+                bfs_optimal_search = False
             elif event.key == K_3:
                 uniform_cost_search = True
                 dfs_search = False
                 bfs_search = False
                 a_star_search = False
+                bfs_optimal_search = False
             elif event.key == K_4:
                 a_star_search = True
+                uniform_cost_search = False
+                dfs_search = False
+                bfs_search = False
+                bfs_optimal_search = False
+            elif event.key == K_0:
+                bfs_optimal_search = True
+                a_star_search = False
                 uniform_cost_search = False
                 dfs_search = False
                 bfs_search = False
@@ -85,6 +96,20 @@ while running:
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
             pygame.time.delay(100)
+    elif bfs_optimal_search:
+        map.start_point()
+        BFS_search.start = map.start
+        BFS_search.finish = map.finish
+        bfs_path = BFS_search.bfs_Optimal_Search()
+        bfs_search = False
+        for position in bfs_path:
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect)
+            pygame.display.flip()
+            pygame.time.delay(10)
     elif dfs_search:
         map.start_point()
         DFS_search.start = map.start
