@@ -101,7 +101,7 @@ while running:
         BFS_search.start = map.start
         BFS_search.finish = map.finish
         bfs_path = BFS_search.bfs_Optimal_Search()
-        bfs_search = False
+        bfs_optimal_search = False
         for position in bfs_path:
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
