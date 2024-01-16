@@ -19,7 +19,6 @@ Width = 600
 Height = 600
 Line = 40
 screen = pygame.display.set_mode((Width, Height))
-maze = map.small_maze
 BFS_search = BFS_Search()
 DFS_search = DFS_Search()
 Uniform_cost_search = Uniform_Cost_Search()
@@ -29,6 +28,7 @@ bfs_search = False
 dfs_search = False
 uniform_cost_search = False
 bfs_optimal_search = False
+current_map = map.small_maze
 
 while running:
     for event in pygame.event.get():
@@ -65,6 +65,12 @@ while running:
                 uniform_cost_search = False
                 dfs_search = False
                 bfs_search = False
+            elif event.key == K_i:
+                current_map = map.small_maze
+            elif event.key == K_o:
+                current_map = map.medium_maze
+            elif event.key == K_p:
+                current_map = map.large_maze
             
 
     screen.fill(Pink)
