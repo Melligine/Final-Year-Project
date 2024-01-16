@@ -76,7 +76,7 @@ while running:
     screen.fill(Pink)
 
     Row = 0
-    for line in (map.small_maze): 
+    for line in (current_map): 
         Column = 0
         for char in (line):
             x = Row * (Line)
