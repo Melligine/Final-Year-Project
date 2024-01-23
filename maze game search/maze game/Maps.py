@@ -1,9 +1,9 @@
-
 class Map:
     def __init__(self):
         self.finish = None
         self.start = None
-        self.Line = 40
+        self.Line = 30
+        
         self.small_maze = [
 
             "###############",
@@ -79,24 +79,29 @@ class Map:
             "##############################"
         ]
 
+        self.current_map = self.small_maze
+
+    def update_map(self, new_map):
+        self.current_map = new_map
+
     def wall_collision(self, x, y):
         Column = 0
         Row = 0
 
-        for _ in self.small_maze:
+        for _ in self.current_map:
             Column +=1
 
-        for _ in self.small_maze[0]:
+        for _ in self.current_map[0]:
             Row +=1
         
         if (0 <= (x // self.Line) < Row and 0 <= (y // self.Line) < Column):
-            return self.small_maze[y // self.Line][x // self.Line] == '#'
+            return self.current_map[y // self.Line][x // self.Line] == '#'
 
         return False
     
     def start_point(self):
         Row = 0
-        for self.line in (self.small_maze): 
+        for self.line in (self.current_map): 
             Column = 0
             for char in (self.line):
                 x = Row * (self.Line)
@@ -110,6 +115,8 @@ class Map:
         return self.start, self.finish
     
     def tile_cost(self, x, y):
-        cell_value = self.small_maze[y // self.Line][x // self.Line]
+        cell_value = self.current_map[y // self.Line][x // self.Line]
         cost_values = dict([('0', 0), ('1', 1), ('2', 2), ('3', 3), ('4', 4), ('5', 5)])
         return cost_values.get(cell_value, 0)
+
+

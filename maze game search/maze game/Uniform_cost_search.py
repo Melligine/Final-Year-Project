@@ -4,7 +4,7 @@ import heapq
 
 player = Player()
 smallMap = Map()
-Line = 40
+Line = 30
 
 class Uniform_Cost_Search:
     def __init__(self):

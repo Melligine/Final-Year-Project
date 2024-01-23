@@ -3,7 +3,7 @@ from player import Player
 
 player = Player()
 smallMap = Map()
-Line = 40
+Line = 30
 
 class DFS_Search:
     def __init__(self):
