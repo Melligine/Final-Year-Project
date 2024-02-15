@@ -2,7 +2,7 @@ from Maps import Map
 from player import Player
 import heapq
 
-player = Player()
+player = Player(map)
 smallMap = Map()
 Line = 30
 

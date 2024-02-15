@@ -4,8 +4,9 @@ from Maps import Map
 
 map = Map()
 class Player(pygame.sprite.Sprite):
-    def __init__(self):
+    def __init__(self, map_instance):
         pygame.sprite.Sprite.__init__(self)
+        self.map = map_instance
         self.surf = pygame.Surface((15, 15))
         self.surf.fill((255, 255, 255))
         self.rect = self.surf.get_rect()
@@ -31,10 +32,12 @@ class Player(pygame.sprite.Sprite):
         if self.rect.right > 600:
              self.rect.right = 600
 
-        corner1 = map.wall_collision(self.rect.x, self.rect.y)
-        corner2 = map.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y)
-        corner3 = map.wall_collision(self.rect.x, self.rect.y + self.rect.height - 1)
-        corner4 = map.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y + self.rect.height - 1)
+        # Inside the Player class update method
+        corner1 = self.map.wall_collision(self.rect.x, self.rect.y)
+        corner2 = self.map.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y)
+        corner3 = self.map.wall_collision(self.rect.x, self.rect.y + self.rect.height - 1)
+        corner4 = self.map.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y + self.rect.height - 1)
+
         
         if corner1 or corner2 or corner3 or corner4:
             if key[K_w]:
@@ -45,3 +48,6 @@ class Player(pygame.sprite.Sprite):
                 self.rect.move_ip(1, 0)
             if key[K_d]:
                 self.rect.move_ip(-1, 0)
+
+    def update_map(self, new_map):
+        self.map = new_map

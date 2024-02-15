@@ -1,7 +1,7 @@
 from Maps import Map
 from player import Player
 
-player = Player()
+player = Player(map)
 smallMap = Map()
 Line = 30
 
@@ -10,7 +10,8 @@ class DFS_Search:
         self.start = None
         self.finish = None
 
-    def dfs_Search(self):
+    def dfs_Search(self, map):
+        self.map = map
         explored = set()
         stack = [(self.start[0] // Line, self.start[1] // Line)]
         parents = {}

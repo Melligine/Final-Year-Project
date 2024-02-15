@@ -118,5 +118,9 @@ class Map:
         cell_value = self.current_map[y // self.Line][x // self.Line]
         cost_values = dict([('0', 0), ('1', 1), ('2', 2), ('3', 3), ('4', 4), ('5', 5)])
         return cost_values.get(cell_value, 0)
+    
+    def update_map(self, new_map):
+        self.current_map = new_map
+        self.start_point()
 
 

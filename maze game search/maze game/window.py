@@ -12,8 +12,8 @@ pygame.init()
 Pink = (194, 17, 144)
 Blue = (0, 166, 255)
 Green = (0, 255, 0)
-player = Player()
 map = Map()
+player = Player(map)
 current_map = map.small_maze
 map.start_point()
 Width = 900
@@ -123,7 +123,7 @@ while running:
         map.start_point()
         DFS_search.start = map.start
         DFS_search.finish = map.finish
-        dfs_path = DFS_search.dfs_Search()
+        dfs_path = DFS_search.dfs_Search(map)
         dfs_search = False
         for position in dfs_path:
             block_centre_x = (position[0] // Line) * Line + Line // 2
