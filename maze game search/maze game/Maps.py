@@ -79,7 +79,7 @@ class Map:
             "##############################"
         ]
 
-        self.current_map = self.small_maze
+        self.current_map = self.large_maze
 
     def update_map(self, new_map):
         self.current_map = new_map
