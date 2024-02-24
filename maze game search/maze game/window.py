@@ -29,6 +29,8 @@ bfs_search = False
 dfs_search = False
 uniform_cost_search = False
 bfs_optimal_search = False
+manhattan_a_star_search = False
+euclidean_a_star_search = False
 
 while running:
     for event in pygame.event.get():
