@@ -56,7 +56,15 @@ while running:
                 a_star_search = False
                 bfs_optimal_search = False
             elif event.key == K_4:
-                a_star_search = True
+                manhattan_a_star_search = True
+                euclidean_a_star_search = False
+                uniform_cost_search = False
+                dfs_search = False
+                bfs_search = False
+                bfs_optimal_search = False
+            elif event.key == K_5:
+                euclidean_a_star_search = True
+                manhattan_a_star_search = False
                 uniform_cost_search = False
                 dfs_search = False
                 bfs_search = False
