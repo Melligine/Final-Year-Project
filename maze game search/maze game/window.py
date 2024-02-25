@@ -157,6 +157,32 @@ while running:
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
             pygame.time.delay(5)
+    elif manhattan_a_star_search:
+        A_star_search.start = map.start
+        A_star_search.finish = map.finish
+        manhattan_path = A_star_search.a_star_Search()
+        manhattan_a_star_search = False
+        for position in manhattan_path:
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect)
+            pygame.display.flip()
+            pygame.time.delay(5)
+    elif euclidean_a_star_search:
+        A_star_search.start = map.start
+        A_star_search.finish = map.finish
+        euclidean_path = A_star_search.a_star_Search()
+        euclidean_a_star_search = False
+        for position in euclidean_path:
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect)
+            pygame.display.flip()
+            pygame.time.delay(5)
     else:
         player.update(key)
 
