@@ -2,7 +2,7 @@ from Maps import Map
 from player import Player
 
 player = Player(map)
-smallMap = Map()
+map = Map()
 Line = 30
 
 class DFS_Search:
@@ -36,11 +36,11 @@ class DFS_Search:
                     childCell_pos = (childCell[0] * Line, 
                                      childCell[1] * Line)
 
-                    if not smallMap.wall_collision(childCell_pos[0], childCell_pos[1]):
+                    if not map.wall_collision(childCell_pos[0], childCell_pos[1]):
                         if childCell not in explored:
                             stack.append(childCell)
                             parents[childCell] = currCell
                             path.append(childCell)
 
-        self.start, self.finish = smallMap.start_point()
+        self.start, self.finish = map.start_point()
         return explored

@@ -2,7 +2,7 @@ from Maps import Map
 from player import Player
 
 player = Player(map)
-smallMap = Map()
+map = Map()
 Line = 30
 
 class BFS_Search:
@@ -35,13 +35,13 @@ class BFS_Search:
                     childCell_pos = (childCell[0] * Line, 
                                      childCell[1] * Line)
 
-                    if not smallMap.wall_collision(childCell_pos[0], childCell_pos[1]):
+                    if not map.wall_collision(childCell_pos[0], childCell_pos[1]):
                         if childCell not in explored:
                             queue.append(childCell)
                             parents[childCell] = currCell
                             path.append(childCell)
             
-        self.start, self.finish = smallMap.start_point()
+        self.start, self.finish = map.start_point()
         return explored
     
     def bfs_Optimal_Search(self):
@@ -65,13 +65,13 @@ class BFS_Search:
                 childCell = (currCell[0] + direction[0], 
                              currCell[1] + direction[1])
 
-                if not smallMap.wall_collision(childCell[0], childCell[1]):
+                if not map.wall_collision(childCell[0], childCell[1]):
                     if childCell not in explored:
                         queue.append(childCell)
                         explored.add(childCell)
                         parents[childCell] = currCell
             
-        self.start, self.finish = smallMap.start_point()
+        self.start, self.finish = map.start_point()
         return explored
         
 

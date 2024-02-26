@@ -32,7 +32,6 @@ class Player(pygame.sprite.Sprite):
         if self.rect.right > 600:
              self.rect.right = 600
 
-        # Inside the Player class update method
         corner1 = self.map.wall_collision(self.rect.x, self.rect.y)
         corner2 = self.map.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y)
         corner3 = self.map.wall_collision(self.rect.x, self.rect.y + self.rect.height - 1)

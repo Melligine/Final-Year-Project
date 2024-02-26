@@ -3,7 +3,7 @@ from player import Player
 import heapq
 
 player = Player(map)
-smallMap = Map()
+map = Map()
 Line = 30
 
 class A_Star_Search:
@@ -48,14 +48,16 @@ class A_Star_Search:
                 childCell = (currCell[0] + direction[0], 
                              currCell[1] + direction[1])
 
-                if not smallMap.wall_collision(childCell[0], childCell[1]):
+                if not map.wall_collision(childCell[0], childCell[1]):
                     if childCell not in explored:
-                        g_cost = cost + int(smallMap.tile_cost(childCell[0], childCell[1]))
+                        g_cost = cost + int(map.tile_cost(childCell[0], childCell[1]))
                         h_cost = heuristic_function(childCell)
                         total_cost = g_cost + h_cost
                         heap.append((total_cost, childCell))
                         explored.add(childCell)
                         parents[childCell] = total_cost, currCell
         
-        self.start, self.finish = smallMap.start_point()
+        self.start, self.finish = map.start_point()
         return explored
+    
+    
