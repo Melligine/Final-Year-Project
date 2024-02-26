@@ -160,7 +160,7 @@ while running:
     elif manhattan_a_star_search:
         A_star_search.start = map.start
         A_star_search.finish = map.finish
-        manhattan_path = A_star_search.a_star_Search(A_star_search.manhattan_heuristic_function)
+        manhattan_path = A_star_search.a_star_search_corners(A_star_search.manhattan_heuristic_function)
         manhattan_a_star_search = False
         for position in manhattan_path:
             block_centre_x = (position[0] // Line) * Line + Line // 2
@@ -173,7 +173,7 @@ while running:
     elif euclidean_a_star_search:
         A_star_search.start = map.start
         A_star_search.finish = map.finish
-        euclidean_path = A_star_search.a_star_Search(A_star_search.euclidean_heuristic_function)
+        euclidean_path = A_star_search.a_star_search_corners(A_star_search.euclidean_heuristic_function)
         euclidean_a_star_search = False
         for position in euclidean_path:
             block_centre_x = (position[0] // Line) * Line + Line // 2
