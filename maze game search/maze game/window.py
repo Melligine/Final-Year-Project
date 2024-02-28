@@ -14,7 +14,7 @@ Blue = (0, 166, 255)
 Green = (0, 255, 0)
 map = Map()
 player = Player(map)
-current_map = map.large_maze
+current_map = map.small_maze
 map.start_point()
 Width = 900
 Height = 900
