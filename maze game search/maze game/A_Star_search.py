@@ -66,7 +66,7 @@ class A_Star_Search:
         self.start, self.finish = map.start_point()
         return explored
     
-    def a_star_search_corners():
+    def a_star_search_corners(self, heuristic_function):
         pass
     
     
