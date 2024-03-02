@@ -115,9 +115,12 @@ class Map:
         return self.start, self.finish
     
     def tile_cost(self, x, y):
-        cell_value = self.current_map[y // self.Line][x // self.Line]
-        cost_values = dict([('0', 0), ('1', 1), ('2', 2), ('3', 3), ('4', 4), ('5', 5)])
-        return cost_values.get(cell_value, 0)
+        if 0 <= (y // self.Line) < len(self.current_map) and 0 <= (x // self.Line) < len(self.current_map[0]):
+            cell_value = self.current_map[y // self.Line][x // self.Line]
+            cost_values = {'0': 0, '1': 1, '2': 2, '3': 3, '4': 4, '5': 5}
+            return cost_values.get(cell_value, 0)
+        else:
+            return 0
     
     def update_map(self, new_map):
         self.current_map = new_map
