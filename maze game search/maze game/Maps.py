@@ -126,4 +126,10 @@ class Map:
         self.current_map = new_map
         self.start_point()
 
+    def find_corners(self):
+        rows = len(self.current_map)
+        columns = len(self.current_map[0])
+        corners = [(0, 0), (0, columns - 1), (rows - 1, 0), (rows - 1, columns - 1)]
+        return corners
+
 

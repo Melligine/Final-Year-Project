@@ -26,12 +26,6 @@ class A_Star_Search:
         x = currCell[0] - self.finish[0]
         y = currCell[1] - self.finish[1]
         return ((x * x) + (y * y)) ** 0.5
-    
-    def find_corners(self):
-        rows = len(map.current_map)
-        columns = len(map.current_map[0])
-        corners = [(0, 0), (0, columns - 1), (rows - 1, 0), (rows - 1, columns - 1)]
-        return corners
 
     def a_star_Search(self, heuristic_function):
         explored = set()
@@ -68,7 +62,7 @@ class A_Star_Search:
     
     def a_star_search_corners(self, heuristic_function):
         corners_touched = set()
-        corners = self.find_corners()
+        corners = map.find_corners()
         currCell_corners = self.start
         corners_path = []
 
