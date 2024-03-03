@@ -125,11 +125,18 @@ class Map:
     def update_map(self, new_map):
         self.current_map = new_map
         self.start_point()
-
+    
     def find_corners(self):
+        corners = []
         rows = len(self.current_map)
         columns = len(self.current_map[0])
-        corners = [(0, 0), (0, columns - 1), (rows - 1, 0), (rows - 1, columns - 1)]
+        potential_corners = [(0, 0), (0, columns - 1), (rows - 1, 0), (rows - 1, columns - 1)]
+
+        for row, column in potential_corners:
+            char = self.current_map[row][column]
+            if char != '#':
+                corners.append((row, column))
+
         return corners
 
 
