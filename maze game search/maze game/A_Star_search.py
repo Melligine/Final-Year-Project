@@ -72,6 +72,23 @@ class A_Star_Search:
         currCell_corners = self.start
         corners_path = []
 
+        while corners_touched != corners:
+            next_corner =  None
+            next_path = None
+            for corner in corners:
+                if corner not in corners_touched:
+                    self.finish = corner
+                    self.start = currCell_corners
+                    path = self.a_star_Search(heuristic_function)
+                    if next_path is None or len(path) < len(next_path):
+                        next_path = path
+                        next_corner = corner
+            
+            if next_path:
+                corners_path.extend(next_path)
+                corners_touched.add(next_corner)
+                currCell_corners = next_corner
+
         self.start, self.finish = map.start_point()
         return corners_path
     
