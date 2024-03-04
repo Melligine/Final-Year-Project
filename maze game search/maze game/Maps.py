@@ -133,10 +133,9 @@ class Map:
         potential_corners = [(0, 0), (0, columns - 1), (rows - 1, 0), (rows - 1, columns - 1)]
 
         for row, column in potential_corners:
-            char = self.current_map[row][column]
-            if char != '#':
-                corners.append((row, column))
-
+            corners.append((row, column))
+        
+        print(f"Identified corners: {corners}")
         return corners
 
 

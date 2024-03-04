@@ -67,6 +67,7 @@ class A_Star_Search:
         corners_path = []
 
         while corners_touched != corners:
+            print(f"Corners touched: {corners_touched}, Total corners: {corners}")
             next_corner =  None
             next_path = None
             for corner in corners:
