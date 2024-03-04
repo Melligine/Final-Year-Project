@@ -66,12 +66,12 @@ class A_Star_Search:
     
     def a_star_search_corners(self, heuristic_function):
         corners_touched = set()
-        corners = map.find_corners()
+        corners = set(map.find_corners())
         currCell_corners = self.start
         corners_path = []
 
         while corners_touched != corners:
-            print(f"Corners touched: {corners_touched}, Total corners: {corners}")
+            #print(f"Corners touched: {corners_touched}, Total corners: {corners}")
             next_corner =  None
             next_path = None
             for corner in corners:
@@ -89,6 +89,7 @@ class A_Star_Search:
                 currCell_corners = next_corner
 
         self.start, self.finish = map.start_point()
+        print(f"CORNER PATH = {corners_path}")
         return corners_path
     
 
