@@ -28,37 +28,41 @@ class A_Star_Search:
         return ((x * x) + (y * y)) ** 0.5
 
     def a_star_Search(self, heuristic_function):
+        self.start, self.finish = map.start_point()
         explored = set()
-        heap = [(0, self.start)]
-        parents = {}
-        directions = [(1, 0), (0, 1), (0, -1), (-1, 0)]
-        path = []
-
+        g_cost = {self.start: 0}
+        heap = [(0 + heuristic_function(self.start), 0, self.start)]
+        parents = {self.start: None}
+        
         while heap:
-            cost, currCell = heapq.heappop(heap)
-
+            current_f_cost, curr_g_cost, currCell = heapq.heappop(heap)
+            if currCell in explored:
+                continue
+            
+            explored.add(currCell)
+            
             if currCell == self.finish:
+                path = []
                 while currCell != self.start:
                     path.append(currCell)
-                    cost, currCell = parents[currCell]
+                    currCell = parents[currCell]
                 path.reverse()
                 return path
-
-            for direction in directions:
-                childCell = (currCell[0] + direction[0], 
+            
+            for direction in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
+                next_node = (currCell[0] + direction[0], 
                              currCell[1] + direction[1])
+                
+                if not map.wall_collision(next_node[0], next_node[1]):
+                    next_g_cost = curr_g_cost + map.tile_cost(next_node[0], next_node[1])
+                    if next_node not in g_cost or next_g_cost < g_cost[next_node]:
+                        g_cost[next_node] = next_g_cost
+                        h_cost = heuristic_function(next_node)
+                        total_cost = next_g_cost + h_cost
+                        heapq.heappush(heap, (total_cost, next_g_cost, next_node))
+                        parents[next_node] = currCell
 
-                if not map.wall_collision(childCell[0], childCell[1]):
-                    if childCell not in explored:
-                        g_cost = cost + int(map.tile_cost(childCell[0], childCell[1]))
-                        h_cost = heuristic_function(childCell)
-                        total_cost = g_cost + h_cost
-                        heap.append((total_cost, childCell))
-                        explored.add(childCell)
-                        parents[childCell] = total_cost, currCell
-        
-        self.start, self.finish = map.start_point()
-        return explored
+        return [] 
     
     def a_star_search_corners(self, heuristic_function):
         corners_touched = set()
