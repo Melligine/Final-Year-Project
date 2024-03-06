@@ -127,15 +127,12 @@ class Map:
         self.start_point()
     
     def find_corners(self):
-        corners = []
-        rows = len(self.current_map)
-        columns = len(self.current_map[0])
-        potential_corners = [(0, 0), (0, columns - 1), (rows - 1, 0), (rows - 1, columns - 1)]
-
-        for row, column in potential_corners:
-            corners.append((row, column))
-        
-        print(f"Identified corners: {corners}")
+        corners = [
+            (0, 0),
+            (0, (len(self.current_map[0]) - 1) * self.Line),
+            ((len(self.current_map) - 1) * self.Line, 0),
+            ((len(self.current_map) - 1) * self.Line, (len(self.current_map[0]) - 1) * self.Line)
+        ]
         return corners
 
 
