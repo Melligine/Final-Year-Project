@@ -129,9 +129,9 @@ class Map:
     def find_corners(self):
         corners = [
             (0, 0),
-            (0, (len(self.current_map[0]) - 1) * self.Line),
-            ((len(self.current_map) - 1) * self.Line, 0),
-            ((len(self.current_map) - 1) * self.Line, (len(self.current_map[0]) - 1) * self.Line)
+            (0, (len(self.current_map[0]) - 1) * self.Line - 30),
+            ((len(self.current_map) - 1) * self.Line - 30, 0),
+            ((len(self.current_map) - 1) * self.Line - 30, (len(self.current_map[0]) - 1) * self.Line - 30)
         ]
         return corners
 
