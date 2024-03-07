@@ -1,9 +1,11 @@
 from Maps import Map
 from player import Player
+from BFS_search import BFS_Search
 import heapq
 
 player = Player(map)
 map = Map()
+BFS_search = BFS_Search()
 Line = 30
 
 class A_Star_Search:
@@ -91,6 +93,27 @@ class A_Star_Search:
         self.start, self.finish = map.start_point()
         print(f"CORNER PATH = {corners_path}")
         return corners_path
+    
+    def a_star_search_food(self, heuristic_function):
+        untouched = set()
+        for y in range(len(map.current_map)):
+            for x in range(len(map.current_map[0])):
+                if map.current_map[y][x] not in '#':
+                    untouched.add((x * map.Line, y * map.Line))
+
+        visited_cells = set()
+        self.start, _ = map.start_point()
+
+        while untouched:
+            self.finish = untouched.pop()
+            path = self.a_star_Search(heuristic_function)
+            for step in path:
+                visited_cells.add(step)
+                if step in untouched:
+                    untouched.remove(step)
+
+        self.start, self.finish = map.start_point()
+        return visited_cells
     
 
     
