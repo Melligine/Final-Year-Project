@@ -217,7 +217,7 @@ while running:
         A_star_search.start = map.start
         A_star_search.finish = map.finish
         manhattan_food_path = A_star_search.a_star_search_food(A_star_search.manhattan_heuristic_function)
-        manhattan_a_star_search = False
+        manhattan_a_star_search_food = False
         for position in manhattan_food_path:
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
@@ -230,7 +230,7 @@ while running:
         A_star_search.start = map.start
         A_star_search.finish = map.finish
         euclidean_food_path = A_star_search.a_star_search_food(A_star_search.euclidean_heuristic_function)
-        euclidean_a_star_search = False
+        euclidean_a_star_search_food = False
         for position in euclidean_food_path:
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
