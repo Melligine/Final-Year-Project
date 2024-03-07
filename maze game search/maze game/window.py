@@ -4,7 +4,7 @@ from Maps import Map
 from BFS_search import BFS_Search
 from DFS_search import DFS_Search
 from Uniform_cost_search import Uniform_Cost_Search
-from pygame.locals import (K_1, K_2, K_3, K_4, K_5, KEYDOWN, K_i, K_o, K_p, K_0)
+from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, KEYDOWN, K_i, K_o, K_p, K_0)
 from A_Star_search import A_Star_Search
 
 pygame.init()
@@ -31,6 +31,8 @@ uniform_cost_search = False
 bfs_optimal_search = False
 manhattan_a_star_search = False
 euclidean_a_star_search = False
+manhattan_a_star_search_food = False
+euclidean_a_star_search_food = False
 
 while running:
     for event in pygame.event.get():
@@ -43,18 +45,24 @@ while running:
                 uniform_cost_search = False
                 a_star_search = False
                 bfs_optimal_search = False
+                manhattan_a_star_search_food = False
+                euclidean_a_star_search_food = False
             elif event.key == K_2:
                 dfs_search = True
                 bfs_search = False
                 uniform_cost_search = False
                 a_star_search = False
                 bfs_optimal_search = False
+                manhattan_a_star_search_food = False
+                euclidean_a_star_search_food = False
             elif event.key == K_3:
                 uniform_cost_search = True
                 dfs_search = False
                 bfs_search = False
                 a_star_search = False
                 bfs_optimal_search = False
+                manhattan_a_star_search_food = False
+                euclidean_a_star_search_food = False
             elif event.key == K_4:
                 manhattan_a_star_search = True
                 euclidean_a_star_search = False
@@ -62,7 +70,29 @@ while running:
                 dfs_search = False
                 bfs_search = False
                 bfs_optimal_search = False
+                manhattan_a_star_search_food = False
+                euclidean_a_star_search_food = False
             elif event.key == K_5:
+                euclidean_a_star_search = True
+                manhattan_a_star_search = False
+                uniform_cost_search = False
+                dfs_search = False
+                bfs_search = False
+                bfs_optimal_search = False
+                manhattan_a_star_search_food = False
+                euclidean_a_star_search_food = False
+            elif event.key == K_6:
+                manhattan_a_star_search_food = True
+                euclidean_a_star_search_food = False
+                euclidean_a_star_search = True
+                manhattan_a_star_search = False
+                uniform_cost_search = False
+                dfs_search = False
+                bfs_search = False
+                bfs_optimal_search = False
+            elif event.key == K_7:
+                euclidean_a_star_search_food = True
+                manhattan_a_star_search_food = False
                 euclidean_a_star_search = True
                 manhattan_a_star_search = False
                 uniform_cost_search = False
@@ -176,6 +206,32 @@ while running:
         euclidean_path = A_star_search.a_star_search_corners(A_star_search.euclidean_heuristic_function)
         euclidean_a_star_search = False
         for position in euclidean_path:
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect)
+            pygame.display.flip()
+            pygame.time.delay(5)
+    elif manhattan_a_star_search_food:
+        A_star_search.start = map.start
+        A_star_search.finish = map.finish
+        manhattan_food_path = A_star_search.a_star_search_food(A_star_search.manhattan_heuristic_function)
+        manhattan_a_star_search = False
+        for position in manhattan_food_path:
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect)
+            pygame.display.flip()
+            pygame.time.delay(5)
+    elif euclidean_a_star_search_food:
+        A_star_search.start = map.start
+        A_star_search.finish = map.finish
+        euclidean_food_path = A_star_search.a_star_search_food(A_star_search.euclidean_heuristic_function)
+        euclidean_a_star_search = False
+        for position in euclidean_food_path:
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
             screen.fill(Green, player.rect)
