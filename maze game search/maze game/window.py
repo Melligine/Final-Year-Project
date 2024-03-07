@@ -84,7 +84,7 @@ while running:
             elif event.key == K_6:
                 manhattan_a_star_search_food = True
                 euclidean_a_star_search_food = False
-                euclidean_a_star_search = True
+                euclidean_a_star_search = False
                 manhattan_a_star_search = False
                 uniform_cost_search = False
                 dfs_search = False
@@ -93,7 +93,7 @@ while running:
             elif event.key == K_7:
                 euclidean_a_star_search_food = True
                 manhattan_a_star_search_food = False
-                euclidean_a_star_search = True
+                euclidean_a_star_search = False
                 manhattan_a_star_search = False
                 uniform_cost_search = False
                 dfs_search = False
