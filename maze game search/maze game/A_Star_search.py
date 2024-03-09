@@ -123,6 +123,27 @@ class A_Star_Search:
         directions = [(1, 0), (0, 1), (0, -1), (-1, 0)]
         path = []
 
+        while heap:
+            _, currCell = heapq.heappop(heap)
+
+            if currCell == self.finish:
+                while currCell:
+                    path.append(currCell)
+                    currCell = parents[currCell]
+                path.reverse()
+                return path[1:]
+
+            if currCell not in explored:
+                explored.add(currCell)
+
+                for direction in directions:
+                    childCell = (currCell[0] + direction[0], 
+                                currCell[1] + direction[1])
+
+                    if not map.wall_collision(childCell[0], childCell[1]) and childCell not in explored:
+                        heapq.heappush(heap, (heuristic_function(childCell), childCell))
+                        parents[childCell] = currCell
+
         self.start, self.finish = map.start_point()
         return []
     
