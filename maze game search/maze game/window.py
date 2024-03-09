@@ -277,6 +277,32 @@ while running:
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
             pygame.time.delay(5)
+    elif manhattan_greedy_search:
+        A_star_search.start = map.start
+        A_star_search.finish = map.finish
+        manhattan_greedy_path = A_star_search.greedy_search(A_star_search.manhattan_heuristic_function)
+        manhattan_greedy_search = False
+        for position in manhattan_greedy_path:
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect)
+            pygame.display.flip()
+            pygame.time.delay(5)
+    elif euclidean_greedy_search:
+        A_star_search.start = map.start
+        A_star_search.finish = map.finish
+        euclidean_greedy_path = A_star_search.greedy_search(A_star_search.euclidean_heuristic_function)
+        euclidean_greedy_search = False
+        for position in euclidean_greedy_path:
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect)
+            pygame.display.flip()
+            pygame.time.delay(5)
     else:
         player.update(key)
 
