@@ -4,7 +4,7 @@ from Maps import Map
 from BFS_search import BFS_Search
 from DFS_search import DFS_Search
 from Uniform_cost_search import Uniform_Cost_Search
-from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, KEYDOWN, K_i, K_o, K_p, K_0)
+from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN, K_i, K_o, K_p, K_0)
 from A_Star_search import A_Star_Search
 
 pygame.init()
@@ -49,6 +49,8 @@ while running:
                 bfs_optimal_search = False
                 manhattan_a_star_search_food = False
                 euclidean_a_star_search_food = False
+                manhattan_greedy_search = False
+                euclidean_greedy_search = False
             elif event.key == K_2:
                 dfs_search = True
                 bfs_search = False
@@ -57,6 +59,8 @@ while running:
                 bfs_optimal_search = False
                 manhattan_a_star_search_food = False
                 euclidean_a_star_search_food = False
+                manhattan_greedy_search = False
+                euclidean_greedy_search = False
             elif event.key == K_3:
                 uniform_cost_search = True
                 dfs_search = False
@@ -65,6 +69,8 @@ while running:
                 bfs_optimal_search = False
                 manhattan_a_star_search_food = False
                 euclidean_a_star_search_food = False
+                manhattan_greedy_search = False
+                euclidean_greedy_search = False
             elif event.key == K_4:
                 manhattan_a_star_search = True
                 euclidean_a_star_search = False
@@ -74,6 +80,8 @@ while running:
                 bfs_optimal_search = False
                 manhattan_a_star_search_food = False
                 euclidean_a_star_search_food = False
+                manhattan_greedy_search = False
+                euclidean_greedy_search = False
             elif event.key == K_5:
                 euclidean_a_star_search = True
                 manhattan_a_star_search = False
@@ -83,6 +91,8 @@ while running:
                 bfs_optimal_search = False
                 manhattan_a_star_search_food = False
                 euclidean_a_star_search_food = False
+                manhattan_greedy_search = False
+                euclidean_greedy_search = False
             elif event.key == K_6:
                 manhattan_a_star_search_food = True
                 euclidean_a_star_search_food = False
@@ -92,8 +102,34 @@ while running:
                 dfs_search = False
                 bfs_search = False
                 bfs_optimal_search = False
+                manhattan_greedy_search = False
+                euclidean_greedy_search = False
             elif event.key == K_7:
                 euclidean_a_star_search_food = True
+                manhattan_a_star_search_food = False
+                euclidean_a_star_search = False
+                manhattan_a_star_search = False
+                uniform_cost_search = False
+                dfs_search = False
+                bfs_search = False
+                bfs_optimal_search = False
+                manhattan_greedy_search = False
+                euclidean_greedy_search = False
+            elif event.key == K_8:
+                manhattan_greedy_search = True
+                euclidean_greedy_search = False
+                euclidean_a_star_search_food = False
+                manhattan_a_star_search_food = False
+                euclidean_a_star_search = False
+                manhattan_a_star_search = False
+                uniform_cost_search = False
+                dfs_search = False
+                bfs_search = False
+                bfs_optimal_search = False
+            elif event.key == K_9:
+                manhattan_greedy_search = False
+                euclidean_greedy_search = True
+                euclidean_a_star_search_food = False
                 manhattan_a_star_search_food = False
                 euclidean_a_star_search = False
                 manhattan_a_star_search = False
