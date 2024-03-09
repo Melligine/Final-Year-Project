@@ -33,6 +33,8 @@ manhattan_a_star_search = False
 euclidean_a_star_search = False
 manhattan_a_star_search_food = False
 euclidean_a_star_search_food = False
+manhattan_greedy_search = False
+euclidean_greedy_search = False
 
 while running:
     for event in pygame.event.get():
