@@ -33,6 +33,7 @@ class A_Star_Search:
         self.start, self.finish = map.start_point()
         explored = set()
         g_cost = {self.start: 0}
+        directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
         heap = [(0 + heuristic_function(self.start), 0, self.start)]
         parents = {self.start: None}
         
@@ -51,7 +52,7 @@ class A_Star_Search:
                 path.reverse()
                 return path
             
-            for direction in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
+            for direction in directions:
                 next_node = (currCell[0] + direction[0], 
                              currCell[1] + direction[1])
                 
@@ -115,6 +116,13 @@ class A_Star_Search:
         self.start, self.finish = map.start_point()
         return visited_cells
     
+    def greedy_search(self, heuristic_function):
+        explored = set()
+        heap = [(heuristic_function(self.start), self.start)]
+        parents = {self.start: None}
+        directions = [(1, 0), (0, 1), (0, -1), (-1, 0)]
+        path = []
 
-    
+        self.start, self.finish = map.start_point()
+        return []
     
