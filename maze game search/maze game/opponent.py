@@ -1,5 +1,6 @@
 import pygame
 from Maps import Map
+import random
 
 map = Map()
 
@@ -11,9 +12,11 @@ class Opponent(pygame.sprite.Sprite):
             self.surf.fill((255, 0, 0))
             self.rect = self.surf.get_rect()
             self.rect.center = (350, 280)
-            self.speed = 1
 
-        def update(self, direction):
+        def update(self):
+            directions = ['up', 'down', 'left', 'right']
+            direction = random.choice(directions)
+
             if direction == 'up':
                 self.rect.move_ip(0, -1)
             if direction == 'down':
