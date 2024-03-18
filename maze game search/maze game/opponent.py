@@ -16,6 +16,7 @@ class Opponent(pygame.sprite.Sprite):
         def update(self, player):
             directions = ['up', 'down', 'left', 'right']
             direction = random.choice(directions)
+            pos = self.rect.copy() 
 
             if direction == 'up':
                 self.rect.move_ip(0, -1)
@@ -51,3 +52,9 @@ class Opponent(pygame.sprite.Sprite):
                     self.rect.move_ip(1, 0)
                 if direction == 'right':
                     self.rect.move_ip(-1, 0)
+
+            if corner1 or corner2 or corner3 or corner4:
+                self.rect = pos
+
+            if self.rect.colliderect(player.rect):
+                self.rect = pos

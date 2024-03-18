@@ -13,6 +13,8 @@ class Player(pygame.sprite.Sprite):
         self.rect.center = (50, 50)
 
     def update(self, key, opponent):
+        pos = self.rect.copy() 
+
         if key[K_w]:
             self.rect.move_ip(0, -1)
         if key[K_s]:
@@ -47,6 +49,12 @@ class Player(pygame.sprite.Sprite):
                 self.rect.move_ip(1, 0)
             if key[K_d]:
                 self.rect.move_ip(-1, 0)
+
+        if corner1 or corner2 or corner3 or corner4:
+            self.rect = pos
+
+        if self.rect.colliderect(opponent.rect):
+            self.rect = pos
 
     def update_map(self, new_map):
         self.map = new_map
