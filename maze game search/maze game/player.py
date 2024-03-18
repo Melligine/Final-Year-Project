@@ -12,7 +12,7 @@ class Player(pygame.sprite.Sprite):
         self.rect = self.surf.get_rect()
         self.rect.center = (50, 50)
 
-    def update(self, key):
+    def update(self, key, opponent):
         if key[K_w]:
             self.rect.move_ip(0, -1)
         if key[K_s]:

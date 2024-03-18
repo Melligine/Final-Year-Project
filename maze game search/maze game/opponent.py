@@ -13,7 +13,7 @@ class Opponent(pygame.sprite.Sprite):
             self.rect = self.surf.get_rect()
             self.rect.center = (350, 280)
 
-        def update(self):
+        def update(self, player):
             directions = ['up', 'down', 'left', 'right']
             direction = random.choice(directions)
 

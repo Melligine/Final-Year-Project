@@ -306,8 +306,8 @@ while running:
             pygame.display.flip()
             pygame.time.delay(5)
     else:
-        player.update(key)
-    opponent.update()
+        player.update(key, opponent)
+    opponent.update(player)
 
     screen.blit(player.surf, player.rect)
     screen.blit(opponent.surf, opponent.rect)
