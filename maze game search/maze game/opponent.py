@@ -9,7 +9,7 @@ class Opponent(pygame.sprite.Sprite):
             pygame.sprite.Sprite.__init__(self)
             self.map = map_instance
             self.surf = pygame.Surface((15, 15))
-            self.surf.fill((255, 0, 0))
+            self.surf.fill((0, 0, 0))
             self.rect = self.surf.get_rect()
             self.rect.center = (350, 280)
 
