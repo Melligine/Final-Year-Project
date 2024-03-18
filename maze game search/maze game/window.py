@@ -1,5 +1,6 @@
 import pygame
 from player import Player
+from opponent import Opponent
 from Maps import Map
 from BFS_search import BFS_Search
 from DFS_search import DFS_Search
@@ -14,6 +15,7 @@ Blue = (0, 166, 255)
 Green = (0, 255, 0)
 map = Map()
 player = Player(map)
+opponent = Opponent(map)
 current_map = map.small_maze
 map.start_point()
 Width = 900
@@ -307,6 +309,7 @@ while running:
         player.update(key)
 
     screen.blit(player.surf, player.rect)
+    screen.blit(opponent.surf, opponent.rect)
     
     pygame.display.flip()
 
