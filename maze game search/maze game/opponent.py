@@ -10,5 +10,41 @@ class Opponent(pygame.sprite.Sprite):
             self.surf = pygame.Surface((15, 15))
             self.surf.fill((255, 0, 0))
             self.rect = self.surf.get_rect()
-            self.rect.center = (300, 300)
+            self.rect.center = (350, 280)
             self.speed = 1
+
+        def update(self, direction):
+            if direction == 'up':
+                self.rect.move_ip(0, -1)
+            if direction == 'down':
+                self.rect.move_ip(0, 1)
+            if direction == 'left':
+                self.rect.move_ip(-1, 0)
+            if direction == 'right':
+                self.rect.move_ip(1, 0)
+
+
+            if self.rect.top < 0:
+                self.rect.top = 0
+            if self.rect.bottom > 600:
+                self.rect.bottom = 600
+            if self.rect.left < 0:
+                    self.rect.left = 0
+            if self.rect.right > 600:
+                self.rect.right = 600
+
+            corner1 = self.map.wall_collision(self.rect.x, self.rect.y)
+            corner2 = self.map.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y)
+            corner3 = self.map.wall_collision(self.rect.x, self.rect.y + self.rect.height - 1)
+            corner4 = self.map.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y + self.rect.height - 1)
+
+            
+            if corner1 or corner2 or corner3 or corner4:
+                if direction == 'up':
+                    self.rect.move_ip(0, 1)
+                if direction == 'down':
+                    self.rect.move_ip(0, -1)
+                if direction == 'left':
+                    self.rect.move_ip(1, 0)
+                if direction == 'right':
+                    self.rect.move_ip(-1, 0)
