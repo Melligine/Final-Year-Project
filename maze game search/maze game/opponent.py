@@ -12,7 +12,7 @@ class Opponent(pygame.sprite.Sprite):
             self.surf = pygame.Surface((15, 15))
             self.surf.fill((0, 0, 0))
             self.rect = self.surf.get_rect()
-            self.rect.center = (360, 300)
+            self.rect.center = (345, 285)
             self.last_move = pygame.time.get_ticks()
             self.next_move_cooldown = 350
 
