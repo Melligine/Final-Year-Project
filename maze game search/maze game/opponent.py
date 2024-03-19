@@ -3,6 +3,7 @@ from Maps import Map
 import random
 
 map = Map()
+Line = 30
 
 class Opponent(pygame.sprite.Sprite):
         def __init__(self, map_instance):
@@ -19,13 +20,13 @@ class Opponent(pygame.sprite.Sprite):
             pos = self.rect.copy() 
 
             if direction == 'up':
-                self.rect.move_ip(0, -1)
+                self.rect.move_ip(0, -Line)
             if direction == 'down':
-                self.rect.move_ip(0, 1)
+                self.rect.move_ip(0, Line)
             if direction == 'left':
-                self.rect.move_ip(-1, 0)
+                self.rect.move_ip(-Line, 0)
             if direction == 'right':
-                self.rect.move_ip(1, 0)
+                self.rect.move_ip(Line, 0)
 
 
             if self.rect.top < 0:
