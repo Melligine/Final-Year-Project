@@ -307,7 +307,7 @@ while running:
             pygame.time.delay(5)
     else:
         player.update(key, opponent)
-    opponent.update(player)
+    opponent.update_target(player)
 
     screen.blit(player.surf, player.rect)
     screen.blit(opponent.surf, opponent.rect)

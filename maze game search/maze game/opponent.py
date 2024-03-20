@@ -16,7 +16,7 @@ class Opponent(pygame.sprite.Sprite):
             self.last_move = pygame.time.get_ticks()
             self.next_move_cooldown = 350
 
-        def update(self, player):
+        def update_random(self, player):
             time = pygame.time.get_ticks()
             if time - self.last_move > self.next_move_cooldown:
                 self.last_move = time
@@ -49,6 +49,56 @@ class Opponent(pygame.sprite.Sprite):
                 corner4 = self.map.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y + self.rect.height - 1)
 
                 
+                if corner1 or corner2 or corner3 or corner4:
+                    if direction == 'up':
+                        self.rect.move_ip(0, 1)
+                    if direction == 'down':
+                        self.rect.move_ip(0, -1)
+                    if direction == 'left':
+                        self.rect.move_ip(1, 0)
+                    if direction == 'right':
+                        self.rect.move_ip(-1, 0)
+
+                if corner1 or corner2 or corner3 or corner4:
+                    self.rect = pos
+
+                if self.rect.colliderect(player.rect):
+                    self.rect = pos
+
+
+        def update_target(self, player):
+            time = pygame.time.get_ticks()
+            if time - self.last_move > self.next_move_cooldown:
+                self.last_move = time
+                pos = self.rect.copy()
+
+                x_dist = player.rect.centerx - self.rect.centerx
+                y_dist = player.rect.centery - self.rect.centery
+
+                if abs(x_dist) > abs(y_dist):
+                    direction = 'right' if x_dist > 0 else 'left'
+                else:
+                    direction = 'down' if y_dist > 0 else 'up'
+
+                if direction == 'up':
+                    self.rect.move_ip(0, -Line)
+                elif direction == 'down':
+                    self.rect.move_ip(0, Line)
+                elif direction == 'left':
+                    self.rect.move_ip(-Line, 0)
+                elif direction == 'right':
+                    self.rect.move_ip(Line, 0)
+
+                self.rect.top = max(self.rect.top, 0)
+                self.rect.bottom = min(self.rect.bottom, 600)
+                self.rect.left = max(self.rect.left, 0)
+                self.rect.right = min(self.rect.right, 600)
+
+                corner1 = self.map.wall_collision(self.rect.x, self.rect.y)
+                corner2 = self.map.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y)
+                corner3 = self.map.wall_collision(self.rect.x, self.rect.y + self.rect.height - 1)
+                corner4 = self.map.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y + self.rect.height - 1)
+
                 if corner1 or corner2 or corner3 or corner4:
                     if direction == 'up':
                         self.rect.move_ip(0, 1)
