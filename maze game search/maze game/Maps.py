@@ -81,9 +81,6 @@ class Map:
 
         self.current_map = self.small_maze
 
-    def update_map(self, new_map):
-        self.current_map = new_map
-
     def wall_collision(self, x, y):
         Column = 0
         Row = 0
@@ -124,7 +121,7 @@ class Map:
     
     def update_map(self, new_map):
         self.current_map = new_map
-        self.start_point()
+        self.start, self.finish = self.start_point()
     
     def find_corners(self):
         corners = [

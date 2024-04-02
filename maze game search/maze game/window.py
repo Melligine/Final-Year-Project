@@ -150,12 +150,15 @@ while running:
             elif event.key == K_i:
                 current_map = map.small_maze
                 map.update_map(current_map)
+                player.update_map(map)
             elif event.key == K_o:
                 current_map = map.medium_maze
                 map.update_map(current_map)
+                player.update_map(map)
             elif event.key == K_p:
                 current_map = map.large_maze
                 map.update_map(current_map)
+                player.update_map(map)
             
 
     screen.fill(Pink)
