@@ -19,13 +19,13 @@ class PlayerReflexAgent(pygame.sprite.Sprite):
     def update(self, opponents):
         self.reflex_avoid(opponents)
 
-    def valid_moves(self):
+    def valid_moves(self, opponents):
         directions = [(1, 0), (0, 1), (0, -1), (-1, 0)]
         valid_possible_moves = []
 
         for dx, dy in directions:
             pos_x, pos_y = (self.rect.x + dx, self.rect.y + dy)
-            if not map.wall_collision(pos_x, pos_y):
+            if not map.wall_collision(pos_x, pos_y) and all(not opponent.rect.colliderect((pos_x, pos_y, 1, 1)) for opponent in opponents):
                 valid_possible_moves.append(pos_x, pos_y)
 
         return valid_possible_moves
