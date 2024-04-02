@@ -4,7 +4,7 @@ from Maps import Map
 from opponent import Opponent
 
 map = Map()
-opponent = Opponent()
+opponent = Opponent(map)
 
 class PlayerReflexAgent(pygame.sprite.Sprite):
     def __init__(self, map_instance):

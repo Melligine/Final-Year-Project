@@ -309,10 +309,12 @@ while running:
             pygame.time.delay(5)
     else:
         player.update(key, opponent)
+        playerReflexAgent.update([opponent])  
     opponent.update_target(player)
 
     screen.blit(player.surf, player.rect)
     screen.blit(opponent.surf, opponent.rect)
+    screen.blit(playerReflexAgent.surf, playerReflexAgent.rect)
     
     pygame.display.flip()
 
