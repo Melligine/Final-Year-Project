@@ -31,4 +31,22 @@ class PlayerReflexAgent(pygame.sprite.Sprite):
         return valid_possible_moves
     
     def reflex_avoid(self, opponents):
-        return None
+        valid_moves = self.valid_moves(opponents)
+        unvisited_tiles = []
+
+        for dx, dy in valid_moves:
+            new_pos = (self.rect.x + dx, self.rect.y + dy)
+            if new_pos not in self.visited:
+                unvisited_tiles.append((dx, dy))
+
+        if unvisited_tiles:
+            move = random.choice(unvisited_tiles)
+        elif valid_moves:
+            move = random.choice(valid_moves)
+        else:
+            return
+    
+        dx, dy = move
+        self.rect.move_ip(dx, dy)
+        
+        self.visited.add((self.rect.x, self.rect.y))
