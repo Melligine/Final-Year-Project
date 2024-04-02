@@ -25,7 +25,7 @@ class PlayerReflexAgent(pygame.sprite.Sprite):
 
         for dx, dy in directions:
             pos_x, pos_y = (self.rect.x + dx, self.rect.y + dy)
-            if map.wall_collision(pos_x, pos_y):
+            if self.map.wall_collision(pos_x, pos_y):
                 continue
 
             opponent_collision = False
@@ -35,7 +35,7 @@ class PlayerReflexAgent(pygame.sprite.Sprite):
                     break
 
             if not opponent_collision:
-                valid_possible_moves.append(pos_x, pos_y)
+                valid_possible_moves.append((pos_x, pos_y))
 
         return valid_possible_moves
     
@@ -43,7 +43,8 @@ class PlayerReflexAgent(pygame.sprite.Sprite):
         valid_moves = self.valid_moves(opponents)
         unvisited_tiles = []
 
-        for dx, dy in valid_moves:
+        for move in valid_moves:
+            dx, dy = move[0] - self.rect.x, move[1] - self.rect.y
             new_pos = (self.rect.x + dx, self.rect.y + dy)
             if new_pos not in self.visited:
                 unvisited_tiles.append((dx, dy))
