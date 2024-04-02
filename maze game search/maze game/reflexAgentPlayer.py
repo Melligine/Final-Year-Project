@@ -29,4 +29,6 @@ class PlayerReflexAgent(pygame.sprite.Sprite):
                 valid_possible_moves.append(pos_x, pos_y)
 
         return valid_possible_moves
-            
+    
+    def reflex_avoid(self, opponents):
+        return None
