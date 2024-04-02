@@ -58,5 +58,5 @@ class Player(pygame.sprite.Sprite):
 
     def update_map(self, new_map):
         self.map = new_map
-        start_x, start_y = self.map.start
-        self.rect.center = (start_x + self.map.Line // 2, start_y + self.map.Line // 2)  
+        pos_x, pos_y = self.map.start
+        self.rect.center = (pos_x + self.map.Line // 2, pos_y + self.map.Line // 2)  
