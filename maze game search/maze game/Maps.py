@@ -131,5 +131,10 @@ class Map:
             ((len(self.current_map) - 1) * self.Line - 30, (len(self.current_map[0]) - 1) * self.Line - 30)
         ]
         return corners
+    
+    def map_size(self):
+        height = len(self.current_map) * self.Line
+        width = len(self.current_map[0]) * self.Line
+        return width, height
 
 
