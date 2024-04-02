@@ -1,8 +1,10 @@
 import pygame
 import random
 from Maps import Map
+from opponent import Opponent
 
 map = Map()
+opponent = Opponent()
 
 class PlayerReflexAgent(pygame.sprite.Sprite):
     def __init__(self, map_instance):
