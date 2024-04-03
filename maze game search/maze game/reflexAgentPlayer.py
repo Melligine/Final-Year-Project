@@ -20,22 +20,22 @@ class PlayerReflexAgent(pygame.sprite.Sprite):
         self.reflex_avoid(opponents)
 
     def valid_moves(self, opponents):
-        directions = [(1, 0), (0, 1), (0, -1), (-1, 0)]
+        directions = [(0, -30), (30, 0), (0, 30), (-30, 0)]
         valid_possible_moves = []
 
         for dx, dy in directions:
-            pos_x, pos_y = (self.rect.x + dx, self.rect.y + dy)
-            if self.map.wall_collision(pos_x, pos_y):
+            pos = self.rect.move(dx, dy)
+            if self.map.wall_collision(pos.x, pos.y):
                 continue
 
             opponent_collision = False
             for opponent in opponents:
-                if opponent.rect.colliderect((pos_x, pos_y, 1, 1)):
+                if opponent.rect.colliderect(pos):
                     opponent_collision = True
                     break
 
             if not opponent_collision:
-                valid_possible_moves.append((pos_x, pos_y))
+                valid_possible_moves.append((dx, dy))
 
         return valid_possible_moves
     
@@ -43,8 +43,7 @@ class PlayerReflexAgent(pygame.sprite.Sprite):
         valid_moves = self.valid_moves(opponents)
         unvisited_tiles = []
 
-        for move in valid_moves:
-            dx, dy = move[0] - self.rect.x, move[1] - self.rect.y
+        for dx, dy in valid_moves:
             new_pos = (self.rect.x + dx, self.rect.y + dy)
             if new_pos not in self.visited:
                 unvisited_tiles.append((dx, dy))
@@ -55,8 +54,7 @@ class PlayerReflexAgent(pygame.sprite.Sprite):
             move = random.choice(valid_moves)
         else:
             return
-    
+        
         dx, dy = move
         self.rect.move_ip(dx, dy)
-        
         self.visited.add((self.rect.x, self.rect.y))
