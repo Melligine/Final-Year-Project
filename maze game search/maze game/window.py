@@ -324,8 +324,8 @@ while running:
         opponent_pos = (opponent.rect.x, opponent.rect.y)
         finish_pos = map.finish
 
-        best_move = minimax_agent.minimax(player_pos, player_pos, opponent_pos, finish_pos, minimax_agent.depth, True)
-    if use_player_reflex_agent:
+        best_move = minimax_agent.minimax(player_pos, opponent_pos, finish_pos, minimax_agent.depth, True)
+    elif use_player_reflex_agent:
         playerReflexAgent.update([opponent])
         screen.blit(playerReflexAgent.surf, playerReflexAgent.rect)
     else:

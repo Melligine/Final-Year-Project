@@ -12,7 +12,7 @@ class MinimaxSearchAgent:
     def __init__(self, depth=5):
         self.depth = depth
 
-    def evaluation_function(player_pos, opponent_pos, finish_pos):
+    def evaluation_function(self, player_pos, opponent_pos, finish_pos):
 
         opponent_dist = sqrt((finish_pos[0] - opponent_pos[0]) ** 2 + (finish_pos[1] - opponent_pos[1]) ** 2)
         finish_dist = sqrt((finish_pos[0] - player_pos[0]) ** 2 + (finish_pos[1] - player_pos[1]) ** 2)
@@ -21,17 +21,14 @@ class MinimaxSearchAgent:
 
         return score
     
-    def game_over(pos):
-        player_pos = (player.rect.x, player.rect.y)
-        finish_pos = map.finish
-        
+    def game_over(self, player_pos, finish_pos):
         if player_pos == finish_pos:
             return True
         else:
             return False
     
     def minimax(self, pos, player_pos, opponent_pos, finish_pos, depth, max_turn):
-        if depth == 0 or self.game_over(pos):
+        if depth == 0 or self.game_over(player_pos, finish_pos):
             return self.evaluation_function(player_pos, opponent_pos, finish_pos)
         
         if max_turn:
@@ -58,6 +55,3 @@ class MinimaxSearchAgent:
             if not map.wall_collision(new_pos[0], new_pos[1]):
                 successors.append(new_pos)
         return successors
-    
-    def best_value():
-        return None
