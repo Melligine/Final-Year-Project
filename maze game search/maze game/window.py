@@ -8,6 +8,7 @@ from Uniform_cost_search import Uniform_Cost_Search
 from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN, K_i, K_o, K_p, K_0)
 from A_Star_search import A_Star_Search
 from reflexAgentPlayer import PlayerReflexAgent
+from minimax_Search_Agent import MinimaxSearchAgent
 
 pygame.init()
 
@@ -18,6 +19,7 @@ map = Map()
 player = Player(map)
 opponent = Opponent(map)
 playerReflexAgent = PlayerReflexAgent(map)
+minimax_agent = MinimaxSearchAgent(map)
 current_map = map.small_maze
 map.start_point()
 Width = 900
