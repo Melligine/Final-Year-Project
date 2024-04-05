@@ -48,6 +48,16 @@ class MinimaxSearchAgent:
                 eval = self.minimax(node, depth - 1, True)
                 min_value = min(min_value, eval)
             return min_value
+        
+    def get_successor(self, pos):
+        directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+        successors = []
+        x, y = pos
+        for dx, dy in directions:
+            new_pos = (x + dx, y + dy)
+            if not map.wall_collision(new_pos[0], new_pos[1]):
+                successors.append(new_pos)
+        return successors
     
     def best_value():
         return None
