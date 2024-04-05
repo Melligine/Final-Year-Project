@@ -42,7 +42,7 @@ class MinimaxSearchAgent:
             min_value = float('inf')
             successor_state = self.get_successor(opponent_pos)
             for node in successor_state:
-                eval = self.minimax(node, opponent_pos, finish_pos, depth - 1, True)
+                eval = self.minimax(player_pos, node, finish_pos, depth - 1, True)
                 min_value = min(min_value, eval)
             return min_value
         
