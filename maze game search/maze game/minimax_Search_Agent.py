@@ -5,6 +5,10 @@ from player import Player
 from opponent import Opponent
 from Maps import Map
 
+player = Player(map)
+opponent = Opponent(map)
+map = Map()
+
 class MinimaxSearchAgent:
     def __init__(self, depth=5):
         self.depth = depth
@@ -17,6 +21,15 @@ class MinimaxSearchAgent:
         score = (1 / (1 + finish_dist)) + (2 * opponent_dist)
 
         return score
+    
+    def game_over(pos):
+        player_pos = (player.rect.x, player.rect.y)
+        finish_pos = map.finish
+        
+        if player_pos == finish_pos:
+            return True
+        else:
+            return False
     
     def minimax():
         return None
