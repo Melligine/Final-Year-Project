@@ -5,7 +5,7 @@ from Maps import Map
 from BFS_search import BFS_Search
 from DFS_search import DFS_Search
 from Uniform_cost_search import Uniform_Cost_Search
-from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN, K_i, K_o, K_p, K_0)
+from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN, K_i, K_o, K_p, K_0, K_m)
 from A_Star_search import A_Star_Search
 from reflexAgentPlayer import PlayerReflexAgent
 from minimax_Search_Agent import MinimaxSearchAgent
@@ -19,7 +19,7 @@ map = Map()
 player = Player(map)
 opponent = Opponent(map)
 playerReflexAgent = PlayerReflexAgent(map)
-minimax_agent = MinimaxSearchAgent(map)
+minimax_agent = MinimaxSearchAgent(depth=5)
 current_map = map.small_maze
 map.start_point()
 Width = 900
@@ -41,6 +41,7 @@ manhattan_a_star_search_food = False
 euclidean_a_star_search_food = False
 manhattan_greedy_search = False
 euclidean_greedy_search = False
+minimax_search_agent = False
 
 while running:
     for event in pygame.event.get():
@@ -161,7 +162,8 @@ while running:
                 current_map = map.large_maze
                 map.update_map(current_map)
                 player.update_map(map)
-            
+            elif event.key == K_m:
+                minimax_search_agent = True
 
     screen.fill(Pink)
 
@@ -312,6 +314,12 @@ while running:
             screen.blit(player.surf, player.rect)
             pygame.display.flip()
             pygame.time.delay(5)
+    elif minimax_search_agent:
+        player_pos = (player.rect.x, player.rect.y)
+        opponent_pos = (opponent.rect.x, opponent.rect.y)
+        finish_pos = map.finish
+
+        best_move = minimax_agent.minimax(player_pos, player_pos, opponent_pos, finish_pos, minimax_agent.depth, True)
     else:
         player.update(key, opponent)
         playerReflexAgent.update([opponent])  
