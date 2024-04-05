@@ -17,3 +17,15 @@ class MinimaxSearchAgent:
         score = (1 / (1 + finish_dist)) + (2 * opponent_dist)
 
         return score
+    
+    def minimax():
+        return None
+
+    def min_value():
+        return None
+
+    def max_value():
+        return None
+    
+    def best_value():
+        return None
