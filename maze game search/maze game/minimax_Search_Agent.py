@@ -1,4 +1,3 @@
-import pygame
 import random
 from math import sqrt
 from player import Player
@@ -31,14 +30,24 @@ class MinimaxSearchAgent:
         else:
             return False
     
-    def minimax():
-        return None
-
-    def min_value():
-        return None
-
-    def max_value():
-        return None
+    def minimax(self, pos, player_pos, opponent_pos, finish_pos, depth, max_turn):
+        if depth == 0 or self.game_over(pos):
+            return self.evaluation_function(player_pos, opponent_pos, finish_pos)
+        
+        if max_turn:
+            max_value = float('-inf')
+            successor_state = self.get_successor(pos)
+            for node in successor_state:
+                eval = self.minimax(node, depth - 1, False)
+                max_value = max(max_value, eval)
+            return max_value
+        else:
+            min_value = float('inf')
+            successor_state = self.get_successor(pos)
+            for node in successor_state:
+                eval = self.minimax(node, depth - 1, True)
+                min_value = min(min_value, eval)
+            return min_value
     
     def best_value():
         return None
