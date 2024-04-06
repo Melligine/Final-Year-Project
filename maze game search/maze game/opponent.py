@@ -70,6 +70,7 @@ class Opponent(pygame.sprite.Sprite):
 
 
         def update_target(self, player):
+            map_width, map_height = self.map.map_size()
             time = pygame.time.get_ticks()
             if time - self.last_move > self.next_move_cooldown:
                 self.last_move = time
@@ -93,9 +94,9 @@ class Opponent(pygame.sprite.Sprite):
                     self.rect.move_ip(Line, 0)
 
                 self.rect.top = max(self.rect.top, 0)
-                self.rect.bottom = min(self.rect.bottom, 600)
+                self.rect.bottom = min(self.rect.bottom, map_height)
                 self.rect.left = max(self.rect.left, 0)
-                self.rect.right = min(self.rect.right, 600)
+                self.rect.right = min(self.rect.right, map_width)
 
                 corner1 = self.map.wall_collision(self.rect.x, self.rect.y)
                 corner2 = self.map.wall_collision(self.rect.x + self.rect.width - 1, self.rect.y)
