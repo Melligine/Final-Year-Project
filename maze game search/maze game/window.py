@@ -17,7 +17,9 @@ Blue = (0, 166, 255)
 Green = (0, 255, 0)
 map = Map()
 player = Player(map)
-opponent = Opponent(map)
+opponent1 = Opponent(map)
+opponent2 = Opponent(map)
+opponent2.rect.center = (345, 405)
 playerReflexAgent = PlayerReflexAgent(map)
 minimax_agent = MinimaxSearchAgent(map, depth=5)
 current_map = map.small_maze
@@ -321,21 +323,24 @@ while running:
             pygame.time.delay(5)
     elif minimax_search_agent:
         player_pos = (player.rect.x, player.rect.y)
-        opponent_pos = (opponent.rect.x, opponent.rect.y)
+        opponent_pos = (opponent1.rect.x, opponent1.rect.y)
         finish_pos = map.finish
 
         _, best_move = minimax_agent.minimax(player_pos, opponent_pos, finish_pos, minimax_agent.depth, True)
         if best_move:
             player.rect.x, player.rect.y = best_move
     elif use_player_reflex_agent:
-        playerReflexAgent.update([opponent])
+        playerReflexAgent.update([opponent1])
         screen.blit(playerReflexAgent.surf, playerReflexAgent.rect)
     else:
-        player.update(key, opponent)
-    opponent.update_target(player)
+        player.update(key, opponent1)
+        player.update(key, opponent2)
+    opponent1.update_target(player)
+    opponent2.update_random(player)
 
     screen.blit(player.surf, player.rect)
-    screen.blit(opponent.surf, opponent.rect)
+    screen.blit(opponent1.surf, opponent1.rect)
+    screen.blit(opponent2.surf, opponent2.rect)
     
     pygame.display.flip()
 
