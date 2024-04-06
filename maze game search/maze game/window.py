@@ -19,7 +19,7 @@ map = Map()
 player = Player(map)
 opponent = Opponent(map)
 playerReflexAgent = PlayerReflexAgent(map)
-minimax_agent = MinimaxSearchAgent(depth=5)
+minimax_agent = MinimaxSearchAgent(map, depth=5)
 current_map = map.small_maze
 map.start_point()
 Width = 900

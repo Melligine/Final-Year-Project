@@ -9,8 +9,9 @@ opponent = Opponent(map)
 map = Map()
 
 class MinimaxSearchAgent:
-    def __init__(self, depth=5):
+    def __init__(self, map_instance, depth=5):
         self.depth = depth
+        self.map = map_instance
 
     def evaluation_function(self, player_pos, opponent_pos, finish_pos):
 
