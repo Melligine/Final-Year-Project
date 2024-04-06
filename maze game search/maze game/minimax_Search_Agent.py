@@ -29,22 +29,28 @@ class MinimaxSearchAgent:
     
     def minimax(self, player_pos, opponent_pos, finish_pos, depth, max_turn):
         if depth == 0 or self.game_over(player_pos, finish_pos):
-            return self.evaluation_function(player_pos, opponent_pos, finish_pos)
+            return self.evaluation_function(player_pos, opponent_pos, finish_pos), None
         
         if max_turn:
             max_value = float('-inf')
+            best_move = None
             successor_state = self.get_successor(player_pos)
             for node in successor_state:
-                eval = self.minimax(node, opponent_pos, finish_pos, depth - 1, False)
-                max_value = max(max_value, eval)
-            return max_value
+                score, _ = self.minimax(node, opponent_pos, finish_pos, depth - 1, False)
+                if score > max_value:
+                    max_value = score
+                    best_move = node
+            return max_value, best_move
         else:
             min_value = float('inf')
+            best_move = None
             successor_state = self.get_successor(opponent_pos)
             for node in successor_state:
-                eval = self.minimax(player_pos, node, finish_pos, depth - 1, True)
-                min_value = min(min_value, eval)
-            return min_value
+                score, _ = self.minimax(player_pos, node, finish_pos, depth - 1, True)
+                if score < min_value:
+                    min_value = score
+                    best_move = node
+            return min_value, best_move
         
     def get_successor(self, pos):
         directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
