@@ -1,0 +1,60 @@
+from math import sqrt
+from player import Player
+from opponent import Opponent
+from Maps import Map
+
+player = Player(map)
+opponent = Opponent(map)
+map = Map()
+
+class AlphaBetaPruning:
+    def __init__(self, map_instance, depth=5):
+        self.depth = depth
+        self.map = map_instance
+
+    def evaluation_function(self, player_pos, opponent_pos, finish_pos):
+        opponent_dist = sqrt((finish_pos[0] - opponent_pos[0]) ** 2 + (finish_pos[1] - opponent_pos[1]) ** 2)
+        finish_dist = sqrt((finish_pos[0] - player_pos[0]) ** 2 + (finish_pos[1] - player_pos[1]) ** 2)
+        score = (1 / (1 + finish_dist)) + (2 * opponent_dist)
+        return score
+
+    def game_over(self, player_pos, finish_pos):
+        if player_pos == finish_pos:
+            return True
+        else:
+            return False
+
+    def minimax(self, player_pos, opponent_pos, finish_pos, depth, max_turn):
+        if depth == 0 or self.game_over(player_pos, finish_pos):
+            return self.evaluation_function(player_pos, opponent_pos, finish_pos), None
+
+        if max_turn:
+            max_value = float('-inf')
+            best_move = None
+            successor_state = self.get_successor(player_pos)
+            for node in successor_state:
+                score, _ = self.minimax(node, opponent_pos, finish_pos, depth - 1, False)
+                if score > max_value:
+                    max_value = score
+                    best_move = node
+            return max_value, best_move
+        else:
+            min_value = float('inf')
+            best_move = None
+            successor_state = self.get_successor(opponent_pos)
+            for node in successor_state:
+                score, _ = self.minimax(player_pos, node, finish_pos, depth - 1, True)
+                if score < min_value:
+                    min_value = score
+                    best_move = node
+            return min_value, best_move
+
+    def get_successor(self, pos):
+        directions = [(0, -30), (0, 30), (-30, 0), (30, 0)]
+        successors = []
+        x, y = pos
+        for dx, dy in directions:
+            new_x, new_y = (x + dx, y + dy)
+            if not self.map.wall_collision(new_x, new_y) and self.map.tile_cost(new_x, new_y):
+                successors.append((new_x, new_y))
+        return successors
