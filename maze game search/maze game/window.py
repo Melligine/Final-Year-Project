@@ -5,10 +5,11 @@ from Maps import Map
 from BFS_search import BFS_Search
 from DFS_search import DFS_Search
 from Uniform_cost_search import Uniform_Cost_Search
-from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN, K_i, K_o, K_p, K_0, K_m, K_l)
+from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN, K_i, K_o, K_p, K_0, K_m, K_l, K_n)
 from A_Star_search import A_Star_Search
 from reflexAgentPlayer import PlayerReflexAgent
 from minimax_Search_Agent import MinimaxSearchAgent
+from Alpha_Beta_Pruning import AlphaBetaPruning
 
 pygame.init()
 
@@ -22,6 +23,7 @@ opponent2 = Opponent(map)
 opponent2.rect.center = (345, 405)
 playerReflexAgent = PlayerReflexAgent(map)
 minimax_agent = MinimaxSearchAgent(map, depth=5)
+alpha_beta_pruning = AlphaBetaPruning(map, depth=5)
 current_map = map.small_maze
 map.start_point()
 Width = 900
@@ -44,6 +46,7 @@ euclidean_a_star_search_food = False
 manhattan_greedy_search = False
 euclidean_greedy_search = False
 minimax_search_agent = False
+alpha_beta_pruning_agent = False
 use_player_reflex_agent = False
 
 while running:
@@ -168,9 +171,15 @@ while running:
             elif event.key == K_m:
                 minimax_search_agent = True
                 use_player_reflex_agent = False
+                alpha_beta_pruning_agent = False
+            elif event.key == K_n:
+                alpha_beta_pruning_agent = True
+                minimax_search_agent = False
+                use_player_reflex_agent = False
             elif event.key == K_l:
                 use_player_reflex_agent = True
                 minimax_search_agent = False
+                alpha_beta_pruning_agent = False
 
     screen.fill(Pink)
 
@@ -327,6 +336,17 @@ while running:
         finish_pos = map.finish
 
         _, best_move = minimax_agent.minimax(player_pos, opponent_pos, finish_pos, minimax_agent.depth, True)
+        if best_move:
+            player.rect.x, player.rect.y = best_move
+            pygame.time.delay(100)
+    elif alpha_beta_pruning_agent:
+        player_pos = (player.rect.x, player.rect.y)
+        opponent_pos = (opponent1.rect.x, opponent1.rect.y) or (opponent2.rect.x, opponent2.rect.y)
+        finish_pos = map.finish
+
+        alpha = float('-inf')
+        beta = float('inf')
+        _, best_move = alpha_beta_pruning.alpha_beta_pruning(player_pos, opponent_pos, finish_pos, alpha_beta_pruning.depth, True, alpha, beta)
         if best_move:
             player.rect.x, player.rect.y = best_move
             pygame.time.delay(100)
