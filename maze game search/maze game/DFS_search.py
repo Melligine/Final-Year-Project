@@ -44,3 +44,40 @@ class DFS_Search:
 
         self.start, self.finish = map.start_point()
         return explored
+    
+    def dfs_Optimal_Search(self, map):
+        self.map = map
+        self.start, self.finish = map.start_point()
+        start_grid = (self.start[0] // Line, self.start[1] // Line)
+        finish_grid = (self.finish[0] // Line, self.finish[1] // Line)
+        explored = set()
+        stack = [start_grid]
+        parents = {start_grid: None}
+        directions = [(1, 0), (0, 1), (0, -1), (-1, 0)]
+        path = []
+        
+        while stack:
+            currCell = stack.pop()
+            
+            if currCell == finish_grid:
+                while currCell:
+                    path.append(currCell)
+                    currCell = parents[currCell]
+                path.reverse()
+                path_pos = [(x * Line + Line // 2, y * Line + Line // 2) for x, y in path]
+                return path_pos
+
+            explored.add(currCell)
+            for direction in directions:
+                childCell = (currCell[0] + direction[0], 
+                             currCell[1] + direction[1])
+                childCell_pos = (childCell[0] * Line, childCell[1] * Line)
+
+                if not map.wall_collision(childCell_pos[0], childCell_pos[1]) and childCell not in explored and childCell not in stack:
+                    if childCell not in explored:
+                        stack.append(childCell)
+                        explored.add(childCell)
+                        parents[childCell] = currCell
+
+        self.start, self.finish = map.start_point()
+        return explored
