@@ -24,7 +24,7 @@ class AlphaBetaPruning:
         else:
             return False
 
-    def minimax(self, player_pos, opponent_pos, finish_pos, depth, max_turn):
+    def alpha_beta_pruning(self, player_pos, opponent_pos, finish_pos, depth, max_turn, alpha, beta):
         if depth == 0 or self.game_over(player_pos, finish_pos):
             return self.evaluation_function(player_pos, opponent_pos, finish_pos), None
 
@@ -33,20 +33,26 @@ class AlphaBetaPruning:
             best_move = None
             successor_state = self.get_successor(player_pos)
             for node in successor_state:
-                score, _ = self.minimax(node, opponent_pos, finish_pos, depth - 1, False)
+                score, _ = self.alpha_beta_pruning(node, opponent_pos, finish_pos, depth - 1, False, alpha, beta)
                 if score > max_value:
                     max_value = score
                     best_move = node
+                alpha = max(alpha, score)
+                if beta <= alpha:
+                    break
             return max_value, best_move
         else:
             min_value = float('inf')
             best_move = None
             successor_state = self.get_successor(opponent_pos)
             for node in successor_state:
-                score, _ = self.minimax(player_pos, node, finish_pos, depth - 1, True)
+                score, _ = self.alpha_beta_pruning(player_pos, node, finish_pos, depth - 1, True, alpha, beta)
                 if score < min_value:
                     min_value = score
                     best_move = node
+                beta = min(beta, score)
+                if beta <= alpha:
+                    break
             return min_value, best_move
 
     def get_successor(self, pos):
