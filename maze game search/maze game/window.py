@@ -186,6 +186,7 @@ while running:
                 use_player_reflex_agent = True
                 minimax_search_agent = False
                 alpha_beta_pruning_agent = False
+                expectimax_agent = False
 
     screen.fill(Pink)
 
