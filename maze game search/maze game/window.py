@@ -373,7 +373,7 @@ while running:
     else:
         player.update(key, opponent1)
         player.update(key, opponent2)
-    opponent1.update_target(player)
+    opponent1.update_target([player, playerReflexAgent])
     opponent2.update_random(player)
 
     screen.blit(player.surf, player.rect)
