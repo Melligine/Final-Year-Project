@@ -9,7 +9,6 @@ from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN,
 from A_Star_search import A_Star_Search
 from reflexAgentPlayer import PlayerReflexAgent
 from minimax_Search_Agent import MinimaxSearchAgent
-from Alpha_Beta_Pruning import AlphaBetaPruning
 
 pygame.init()
 
@@ -23,7 +22,6 @@ opponent2 = Opponent(map)
 opponent2.rect.center = (345, 405)
 playerReflexAgent = PlayerReflexAgent(map)
 minimax_agent = MinimaxSearchAgent(map, depth=5)
-alpha_beta_pruning = AlphaBetaPruning(map, depth=5)
 current_map = map.small_maze
 map.start_point()
 Width = 900
@@ -346,7 +344,7 @@ while running:
 
         alpha = float('-inf')
         beta = float('inf')
-        _, best_move = alpha_beta_pruning.alpha_beta_pruning(player_pos, opponent_pos, finish_pos, alpha_beta_pruning.depth, True, alpha, beta)
+        _, best_move = minimax_agent.alpha_beta_pruning(player_pos, opponent_pos, finish_pos, minimax_agent.depth, True, alpha, beta)
         if best_move:
             player.rect.x, player.rect.y = best_move
             pygame.time.delay(100)

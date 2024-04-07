@@ -24,6 +24,16 @@ class MinimaxSearchAgent:
             return True
         else:
             return False
+        
+    def get_successor(self, pos):
+        directions = [(0, -30), (0, 30), (-30, 0), (30, 0)]
+        successors = []
+        x, y = pos
+        for dx, dy in directions:
+            new_x, new_y = (x + dx, y + dy)
+            if not self.map.wall_collision(new_x, new_y) and self.map.tile_cost(new_x, new_y):
+                successors.append((new_x, new_y))
+        return successors
 
     def minimax(self, player_pos, opponent_pos, finish_pos, depth, max_turn):
         if depth == 0 or self.game_over(player_pos, finish_pos):
@@ -49,13 +59,34 @@ class MinimaxSearchAgent:
                     min_value = score
                     best_move = node
             return min_value, best_move
+        
+    def alpha_beta_pruning(self, player_pos, opponent_pos, finish_pos, depth, max_turn, alpha, beta):
+        if depth == 0 or self.game_over(player_pos, finish_pos):
+            return self.evaluation_function(player_pos, opponent_pos, finish_pos), None
 
-    def get_successor(self, pos):
-        directions = [(0, -30), (0, 30), (-30, 0), (30, 0)]
-        successors = []
-        x, y = pos
-        for dx, dy in directions:
-            new_x, new_y = (x + dx, y + dy)
-            if not self.map.wall_collision(new_x, new_y) and self.map.tile_cost(new_x, new_y):
-                successors.append((new_x, new_y))
-        return successors
+        if max_turn:
+            max_value = float('-inf')
+            best_move = None
+            successor_state = self.get_successor(player_pos)
+            for node in successor_state:
+                score, _ = self.alpha_beta_pruning(node, opponent_pos, finish_pos, depth - 1, False, alpha, beta)
+                if score > max_value:
+                    max_value = score
+                    best_move = node
+                alpha = max(alpha, score)
+                if beta <= alpha:
+                    break
+            return max_value, best_move
+        else:
+            min_value = float('inf')
+            best_move = None
+            successor_state = self.get_successor(opponent_pos)
+            for node in successor_state:
+                score, _ = self.alpha_beta_pruning(player_pos, node, finish_pos, depth - 1, True, alpha, beta)
+                if score < min_value:
+                    min_value = score
+                    best_move = node
+                beta = min(beta, score)
+                if beta <= alpha:
+                    break
+            return min_value, best_move
