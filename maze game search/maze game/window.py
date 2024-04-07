@@ -48,6 +48,12 @@ alpha_beta_pruning_agent = False
 expectimax_agent = False
 use_player_reflex_agent = False
 
+def update_search_algorithms(map):
+    BFS_search.start, BFS_search.finish = map.start_point()
+    DFS_search.start, DFS_search.finish = map.start_point()
+    Uniform_cost_search.start, Uniform_cost_search.finish = map.start_point()
+    A_star_search.start, A_star_search.finish = map.start_point()
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -159,14 +165,17 @@ while running:
                 current_map = map.small_maze
                 map.update_map(current_map)
                 player.update_map(map)
+                update_search_algorithms(map)
             elif event.key == K_o:
                 current_map = map.medium_maze
                 map.update_map(current_map)
                 player.update_map(map)
+                update_search_algorithms(map)
             elif event.key == K_p:
                 current_map = map.large_maze
                 map.update_map(current_map)
                 player.update_map(map)
+                update_search_algorithms(map)
             elif event.key == K_h:
                 minimax_search_agent = True
                 use_player_reflex_agent = False
@@ -383,4 +392,5 @@ while running:
     pygame.display.flip()
 
 pygame.quit()
+    
     
