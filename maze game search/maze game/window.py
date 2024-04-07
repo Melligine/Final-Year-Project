@@ -329,9 +329,11 @@ while running:
         _, best_move = minimax_agent.minimax(player_pos, opponent_pos, finish_pos, minimax_agent.depth, True)
         if best_move:
             player.rect.x, player.rect.y = best_move
+            pygame.time.delay(100)
     elif use_player_reflex_agent:
         playerReflexAgent.update([opponent1, opponent2])
         screen.blit(playerReflexAgent.surf, playerReflexAgent.rect)
+        pygame.time.delay(100)
     else:
         player.update(key, opponent1)
         player.update(key, opponent2)
