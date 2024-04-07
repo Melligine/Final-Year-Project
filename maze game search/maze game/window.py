@@ -5,7 +5,7 @@ from Maps import Map
 from BFS_search import BFS_Search
 from DFS_search import DFS_Search
 from Uniform_cost_search import Uniform_Cost_Search
-from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN, K_i, K_o, K_p, K_0, K_m, K_l, K_n)
+from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN, K_i, K_o, K_p, K_0, K_m, K_l, K_n, K_h, K_j, K_k)
 from A_Star_search import A_Star_Search
 from reflexAgentPlayer import PlayerReflexAgent
 from minimax_Search_Agent import MinimaxSearchAgent
@@ -45,6 +45,7 @@ manhattan_greedy_search = False
 euclidean_greedy_search = False
 minimax_search_agent = False
 alpha_beta_pruning_agent = False
+expectimax_agent = False
 use_player_reflex_agent = False
 
 while running:
@@ -166,12 +167,19 @@ while running:
                 current_map = map.large_maze
                 map.update_map(current_map)
                 player.update_map(map)
-            elif event.key == K_m:
+            elif event.key == K_h:
                 minimax_search_agent = True
                 use_player_reflex_agent = False
                 alpha_beta_pruning_agent = False
-            elif event.key == K_n:
+                expectimax_agent = False
+            elif event.key == K_j:
                 alpha_beta_pruning_agent = True
+                minimax_search_agent = False
+                use_player_reflex_agent = False
+                expectimax_agent = False
+            elif event.key == K_k:
+                expectimax_agent = True
+                alpha_beta_pruning_agent = False
                 minimax_search_agent = False
                 use_player_reflex_agent = False
             elif event.key == K_l:
@@ -345,6 +353,15 @@ while running:
         alpha = float('-inf')
         beta = float('inf')
         _, best_move = minimax_agent.alpha_beta_pruning(player_pos, opponent_pos, finish_pos, minimax_agent.depth, True, alpha, beta)
+        if best_move:
+            player.rect.x, player.rect.y = best_move
+            pygame.time.delay(100)
+    elif expectimax_agent:
+        player_pos = (player.rect.x, player.rect.y)
+        opponent_pos = (opponent1.rect.x, opponent1.rect.y) or (opponent2.rect.x, opponent2.rect.y)
+        finish_pos = map.finish
+
+        _, best_move = minimax_agent.expectimax(player_pos, opponent_pos, finish_pos, minimax_agent.depth, True)
         if best_move:
             player.rect.x, player.rect.y = best_move
             pygame.time.delay(100)
