@@ -10,7 +10,8 @@ class BFS_Search:
         self.start = None
         self.finish = None
 
-    def bfs_Search(self):
+    def bfs_Search(self, map):
+        self.map = map
         explored = set()
         queue = [(self.start[0] // Line, self.start[1] // Line)]
         parents = {}
@@ -44,7 +45,8 @@ class BFS_Search:
         self.start, self.finish = map.start_point()
         return explored
     
-    def bfs_Optimal_Search(self):
+    def bfs_Optimal_Search(self, map):
+        self.map = map
         explored = set()
         queue = [self.start]
         parents = {}

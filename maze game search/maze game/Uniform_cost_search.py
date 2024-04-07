@@ -11,7 +11,8 @@ class Uniform_Cost_Search:
         self.start = None
         self.finish = None
 
-    def uniform_cost_Search(self):
+    def uniform_cost_Search(self, map):
+        self.map = map
         explored = set()
         heap = [(0, self.start)]
         parents = {}
