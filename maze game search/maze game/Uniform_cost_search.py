@@ -6,11 +6,26 @@ player = Player(map)
 map = Map()
 Line = 30
 
+"""
+Uniform Cost Search class contains the uniform cost search function which implements the uniform cost search algorithm through the maze
+which attempts to find the path with lowest cost in the maze.
+
+"""
 class Uniform_Cost_Search:
+    """
+    Initializes the start and finish points of the Uniform Cost Search algorithm.
+    """
     def __init__(self):
         self.start = None
         self.finish = None
 
+    """
+    Performs the Uniform Cost Search algorithm to find the path from the start to the finish.
+
+    Params: map which is an instance of the map class.
+
+    Return: A list of coordinates which is the lowest cost path the Uniform cost search algorithm took to reach the finish point.
+    """
     def uniform_cost_Search(self, map):
         self.map = map
         explored = set()
