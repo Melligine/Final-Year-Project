@@ -10,8 +10,10 @@ from A_Star_search import A_Star_Search
 from reflexAgentPlayer import PlayerReflexAgent
 from minimax_Search_Agent import MinimaxSearchAgent
 
+#Initalizes pygame
 pygame.init()
 
+#Initalizes all the components that will be used within the game loop
 Pink = (194, 17, 144)
 Blue = (0, 166, 255)
 Green = (0, 255, 0)
@@ -48,17 +50,22 @@ alpha_beta_pruning_agent = False
 expectimax_agent = False
 use_player_reflex_agent = False
 
+#Updates the start and finish points of each algorithm after switching betwen maps.
 def update_search_algorithms(map):
     BFS_search.start, BFS_search.finish = map.start_point()
     DFS_search.start, DFS_search.finish = map.start_point()
     Uniform_cost_search.start, Uniform_cost_search.finish = map.start_point()
     A_star_search.start, A_star_search.finish = map.start_point()
 
+#runs the main game loop which allows the visualisation of the maze.
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        #Allows the user to be able to press certain buttons which do certain things.
         if event.type == KEYDOWN:
+            #Allows user to activate different search algorithms by pressing certain keys.
+            #Activates bfs_search
             if event.key == K_1:
                 bfs_search = True
                 dfs_search = False
@@ -69,6 +76,7 @@ while running:
                 euclidean_a_star_search_food = False
                 manhattan_greedy_search = False
                 euclidean_greedy_search = False
+            #Activates dfs_search
             elif event.key == K_2:
                 dfs_search = True
                 bfs_search = False
@@ -79,6 +87,7 @@ while running:
                 euclidean_a_star_search_food = False
                 manhattan_greedy_search = False
                 euclidean_greedy_search = False
+            #Activates uniform_cost_search
             elif event.key == K_3:
                 uniform_cost_search = True
                 dfs_search = False
@@ -89,6 +98,7 @@ while running:
                 euclidean_a_star_search_food = False
                 manhattan_greedy_search = False
                 euclidean_greedy_search = False
+            #Activates manhattan_a_star_search
             elif event.key == K_4:
                 manhattan_a_star_search = True
                 euclidean_a_star_search = False
@@ -100,6 +110,7 @@ while running:
                 euclidean_a_star_search_food = False
                 manhattan_greedy_search = False
                 euclidean_greedy_search = False
+            #Activates euclidean_a_star_search
             elif event.key == K_5:
                 euclidean_a_star_search = True
                 manhattan_a_star_search = False
@@ -111,6 +122,7 @@ while running:
                 euclidean_a_star_search_food = False
                 manhattan_greedy_search = False
                 euclidean_greedy_search = False
+            #Activates manhattan_a_star_search_food
             elif event.key == K_6:
                 manhattan_a_star_search_food = True
                 euclidean_a_star_search_food = False
@@ -122,6 +134,7 @@ while running:
                 bfs_optimal_search = False
                 manhattan_greedy_search = False
                 euclidean_greedy_search = False
+            #Activates euclidean_a_star_search_food
             elif event.key == K_7:
                 euclidean_a_star_search_food = True
                 manhattan_a_star_search_food = False
@@ -133,6 +146,7 @@ while running:
                 bfs_optimal_search = False
                 manhattan_greedy_search = False
                 euclidean_greedy_search = False
+            #Activates manhattan_greedy_search
             elif event.key == K_8:
                 manhattan_greedy_search = True
                 euclidean_greedy_search = False
@@ -144,6 +158,7 @@ while running:
                 dfs_search = False
                 bfs_search = False
                 bfs_optimal_search = False
+            #Activates euclidean_greedy_search
             elif event.key == K_9:
                 manhattan_greedy_search = False
                 euclidean_greedy_search = True
@@ -155,50 +170,62 @@ while running:
                 dfs_search = False
                 bfs_search = False
                 bfs_optimal_search = False
+            #Activates the optimal version of bfs_search
             elif event.key == K_0:
                 bfs_optimal_search = True
                 a_star_search = False
                 uniform_cost_search = False
                 dfs_search = False
                 bfs_search = False
+            #Allows the user to be able to switch between different map sizes.
+            #switches to the small map
             elif event.key == K_i:
                 current_map = map.small_maze
                 map.update_map(current_map)
                 player.update_map(map)
                 update_search_algorithms(map)
+            #switches to the medium map
             elif event.key == K_o:
                 current_map = map.medium_maze
                 map.update_map(current_map)
                 player.update_map(map)
                 update_search_algorithms(map)
+            #switches to the large map
             elif event.key == K_p:
                 current_map = map.large_maze
                 map.update_map(current_map)
                 player.update_map(map)
                 update_search_algorithms(map)
+            #Allows the user to be able to activate different search agents within the maze.
+            #activates minimax_search_agent
             elif event.key == K_h:
                 minimax_search_agent = True
                 use_player_reflex_agent = False
                 alpha_beta_pruning_agent = False
                 expectimax_agent = False
+            #activates alpha_beta_pruning_agent
             elif event.key == K_j:
                 alpha_beta_pruning_agent = True
                 minimax_search_agent = False
                 use_player_reflex_agent = False
                 expectimax_agent = False
+            #activates expectimax_agent
             elif event.key == K_k:
                 expectimax_agent = True
                 alpha_beta_pruning_agent = False
                 minimax_search_agent = False
                 use_player_reflex_agent = False
+            #activates player_reflex_agent
             elif event.key == K_l:
                 use_player_reflex_agent = True
                 minimax_search_agent = False
                 alpha_beta_pruning_agent = False
                 expectimax_agent = False
 
+    #Sets the screen background colour.
     screen.fill(Pink)
 
+    #Draws out the maze layout(paths and walls) depending on the map.
     Row = 0
     for line in (current_map): 
         Column = 0
@@ -210,6 +237,7 @@ while running:
             Column += 1
         Row += 1
     
+    #gets the keys pressed by the user.
     key = pygame.key.get_pressed()
 
     if bfs_search:
