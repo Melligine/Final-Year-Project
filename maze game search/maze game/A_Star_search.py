@@ -127,6 +127,28 @@ class A_Star_Search:
     
     def greedy_search(self, heuristic_function):
         explored = set()
+        heap = [(0, self.start)]
+        parents = {self.start: None}
+        directions = [(1, 0), (0, 1), (0, -1), (-1, 0)]
+        path = []
+
+        while heap:
+            _, currCell = heapq.heappop(heap)
+            if currCell not in explored:
+                explored.add(currCell)
+                path.append(currCell)
+
+                for direction in directions:
+                    childCell = (currCell[0] + direction[0] * Line, 
+                                currCell[1] + direction[1] * Line)
+                    if not map.wall_collision(childCell[0], childCell[1]) and childCell not in explored:
+                        heapq.heappush(heap, (heuristic_function(childCell), childCell))
+                        parents[childCell] = currCell
+
+        return path
+    
+    def greedy_search_optimal(self, heuristic_function):
+        explored = set()
         heap = [(heuristic_function(self.start), self.start)]
         parents = {self.start: None}
         directions = [(1, 0), (0, 1), (0, -1), (-1, 0)]
