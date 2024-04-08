@@ -227,6 +227,24 @@ while running:
                 alpha_beta_pruning_agent = False
                 expectimax_agent = False
 
+    #Screen that says "you lose" when you touch an opponent which then resets you back to the start point.
+    collision1 = player.rect.colliderect(opponent1.rect)
+    collision2 = player.rect.colliderect(opponent2.rect)
+
+    if collision1 or collision2:
+        screen.fill((0, 0, 0)) 
+        font = pygame.font.Font(None, 64)
+        text = font.render('You Lose', True, (255, 255, 255))
+        text_rect = text.get_rect(center=(Width / 2, Height /2 ))
+        screen.blit(text, text_rect)
+        pygame.display.flip()
+        pygame.time.delay(1000) 
+
+        # Reset player position
+        player.rect.x, player.rect.y = (45, 45)
+
+        screen.fill(Pink)
+
     #Sets the screen background colour.
     screen.fill(Pink)
 
