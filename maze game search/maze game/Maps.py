@@ -1,4 +1,11 @@
+"""
+This file contains the Map class which is used to create the maze for the game. It contains the small, medium and large mazes
+as well as many other functions which are used to interact with the maze in various ways.
+"""
 class Map:
+    """
+    Initializes the Map starting and finishing points, line size, and the different map sizes.
+    """
     def __init__(self):
         self.finish = None
         self.start = None
@@ -81,6 +88,13 @@ class Map:
 
         self.current_map = self.small_maze
 
+    """
+    Checks if a collision with a wall occurs at a given point.
+
+    Params: x, y which are the collision points.
+
+    Return: The collision between the player and the wall otherwise it returns False
+    """
     def wall_collision(self, x, y):
         Column = 0
         Row = 0
@@ -96,6 +110,11 @@ class Map:
 
         return False
     
+    """
+    Finds the start and finish points of the current map.
+
+    Return: A tuple that contains the coordinates of the start and finish points.
+    """
     def start_point(self):
         Row = 0
         for self.line in (self.current_map): 
@@ -111,6 +130,13 @@ class Map:
             Row += 1
         return self.start, self.finish
     
+    """
+    Checks the cost of the tile from the maze.
+
+    Params: x, y coordinates of the tile.
+
+    Return: The cost of the tile depending on the number.
+    """
     def tile_cost(self, x, y):
         if 0 <= (y // self.Line) < len(self.current_map) and 0 <= (x // self.Line) < len(self.current_map[0]):
             cell_value = self.current_map[y // self.Line][x // self.Line]
@@ -118,11 +144,21 @@ class Map:
             return cost_values.get(cell_value, 0)
         else:
             return 0
-    
+        
+    """
+    Updates the map and start and finish points depending on the current map.
+
+    Params: The new map that will be used to update the current map.
+    """
     def update_map(self, new_map):
         self.current_map = new_map
         self.start, self.finish = self.start_point()
-    
+
+    """
+    Locates the corner points of the current map.
+
+    Return: LKist of tuples that contains the coordinates of the corner points of the current map.
+    """
     def find_corners(self):
         corners = [
             (0, 0),
@@ -132,6 +168,11 @@ class Map:
         ]
         return corners
     
+    """
+    Calculates the size of the current map
+
+    Return: A tuple that contains the height and width of the current map.
+    """
     def map_size(self):
         height = len(self.current_map) * self.Line
         width = len(self.current_map[0]) * self.Line
