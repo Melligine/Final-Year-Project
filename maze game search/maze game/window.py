@@ -242,6 +242,7 @@ while running:
 
         # Reset player position
         player.rect.x, player.rect.y = (45, 45)
+        map.update_map(map.current_map)
 
         screen.fill(Pink)
 
