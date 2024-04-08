@@ -14,9 +14,11 @@ from minimax_Search_Agent import MinimaxSearchAgent
 pygame.init()
 
 #Initalizes all the components that will be used within the game loop
+#Colour settings
 Pink = (194, 17, 144)
 Blue = (0, 166, 255)
 Green = (0, 255, 0)
+#Initalize the map, player, opponents and agents.
 map = Map()
 player = Player(map)
 opponent1 = Opponent(map)
@@ -24,12 +26,14 @@ opponent2 = Opponent(map)
 opponent2.rect.center = (345, 405)
 playerReflexAgent = PlayerReflexAgent(map)
 minimax_agent = MinimaxSearchAgent(map, depth=5)
+#Display settings.
 current_map = map.small_maze
 map.start_point()
 Width = 900
 Height = 900
 Line = 30
 screen = pygame.display.set_mode((Width, Height))
+#Initalise search algorithms.
 BFS_search = BFS_Search()
 DFS_search = DFS_Search()
 Uniform_cost_search = Uniform_Cost_Search()
