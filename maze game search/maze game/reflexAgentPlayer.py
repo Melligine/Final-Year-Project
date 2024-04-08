@@ -6,7 +6,18 @@ from opponent import Opponent
 map = Map()
 opponent = Opponent(map)
 
+"""
+PlayerReflexAgent class contains multiple functions, one of which is to update the position of the PlayerReflexAgent randomly and 
+the other function is to update the position of the PlayerReflexAgent. The aim of the PlayerReflexAgent is to avoid the opponents while also trying to
+visit all the tiles in the maze.
+"""
 class PlayerReflexAgent(pygame.sprite.Sprite):
+    """
+    Initalizes the PlayerReflexAgent with the map instance and sets the colour, size and starting location of it as well as the visited cells 
+    so it can keep track of where it has been.
+
+    Params: map_instance which is an instance of the map class.
+    """
     def __init__(self, map_instance):
         pygame.sprite.Sprite.__init__(self)
         self.map = map_instance
@@ -16,9 +27,19 @@ class PlayerReflexAgent(pygame.sprite.Sprite):
         self.rect.center = (50, 50)
         self.visited = set()
 
+    """
+    Updates the PlayerReflexAgent randomly in order to avoid opponents.
+
+    Params: opponents which is a list of instances of the opponent class in order to avoid them.
+    """
     def update(self, opponents):
         self.reflex_avoid(opponents)
 
+    """
+    Determines valid moves that the PlayerReflexAgent can make in order to avoid opponents.
+
+    Params: opponents which is a list of instances of the opponent class in order to avoid them.
+    """
     def valid_moves(self, opponents):
         directions = [(0, -30), (30, 0), (0, 30), (-30, 0)]
         valid_possible_moves = []
@@ -39,6 +60,11 @@ class PlayerReflexAgent(pygame.sprite.Sprite):
 
         return valid_possible_moves
     
+    """
+    Updates the PlayerReflexAgent position randomly throughout the maze while preferring to visit the unvisited cells.
+
+    Params: opponents which is a list of instances of the opponent class in order to avoid them.
+    """    
     def reflex_avoid(self, opponents):
         valid_moves = self.valid_moves(opponents)
         unvisited_tiles = []

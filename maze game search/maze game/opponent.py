@@ -7,7 +7,15 @@ map = Map()
 A_star_search = A_Star_Search(map)
 Line = 30
 
+"""
+Opponent class contains 2 functions, one of which is to update the position of the opponent randomly and the other function is to update the position of the opponent
+"""
 class Opponent(pygame.sprite.Sprite):
+        """
+        Initalizes the opponent with the map instance and sets the colour, size and starting location of it.
+
+        Params: map_instance which is an instance of the map class.
+        """
         def __init__(self, map_instance):
             pygame.sprite.Sprite.__init__(self)
             self.map = map_instance
@@ -18,6 +26,11 @@ class Opponent(pygame.sprite.Sprite):
             self.last_move = pygame.time.get_ticks()
             self.next_move_cooldown = 350
 
+        """
+        Updates the opponents position randomly whilst also making sure it has collision with the walls and the player.
+
+        Params: player which is an instance of the player class which is used for collision detection.
+        """
         def update_random(self, player):
             map_width, map_height = self.map.map_size()
             time = pygame.time.get_ticks()
@@ -68,7 +81,11 @@ class Opponent(pygame.sprite.Sprite):
                 if self.rect.colliderect(player.rect):
                     self.rect = pos
 
+        """
+        Updates the opponents position to follow the player whilst also making sure it has collision with the walls and the player.
 
+        Params: player which is an instance of the player class which is used for collision detection.
+        """
         def update_target(self, players):
             map_width, map_height = self.map.map_size()
             time = pygame.time.get_ticks()
