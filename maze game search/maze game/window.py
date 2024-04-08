@@ -35,6 +35,7 @@ DFS_search = DFS_Search()
 Uniform_cost_search = Uniform_Cost_Search()
 A_star_search = A_Star_Search()
 running = True
+#Sets all algorithms and agents to false since they will be activated later.
 bfs_search = False
 dfs_search = False
 uniform_cost_search = False
@@ -427,53 +428,70 @@ while running:
             pygame.time.delay(5) #Slows the visualisation of the algorithm
     #Draws out visualisation of the minimax_search_agent
     elif minimax_search_agent:
+        #Get the current positions of the player, opponents and finish tile
         player_pos = (player.rect.x, player.rect.y)
         opponent_pos = (opponent1.rect.x, opponent1.rect.y) or (opponent2.rect.x, opponent2.rect.y)
         finish_pos = map.finish
 
+        #Activate minimax agent to move according to opponent and finish location.
         _, best_move = minimax_agent.minimax(player_pos, opponent_pos, finish_pos, minimax_agent.depth, True)
+        #If there is a best position then move the player to it.
         if best_move:
             player.rect.x, player.rect.y = best_move
-            pygame.time.delay(100)
+            pygame.time.delay(100) #Slows the visualisation of the search agent.
     #Draws out visualisation of the alpha_beta_pruning_agent
     elif alpha_beta_pruning_agent:
+        #Get the current positions of the player, opponents and finish tile
         player_pos = (player.rect.x, player.rect.y)
         opponent_pos = (opponent1.rect.x, opponent1.rect.y) or (opponent2.rect.x, opponent2.rect.y)
         finish_pos = map.finish
 
         alpha = float('-inf')
         beta = float('inf')
+        #Activate alpha beta pruning agent to move according to opponent and finish location.
         _, best_move = minimax_agent.alpha_beta_pruning(player_pos, opponent_pos, finish_pos, minimax_agent.depth, True, alpha, beta)
+        #If there is a best position then move the player to it.
         if best_move:
             player.rect.x, player.rect.y = best_move
-            pygame.time.delay(100)
+            pygame.time.delay(100) #Slows the visualisation of the search agent.
     #Draws out visualisation of the expectimax_agent
     elif expectimax_agent:
+        #Get the current positions of the player, opponents and finish tile
         player_pos = (player.rect.x, player.rect.y)
         opponent_pos = (opponent1.rect.x, opponent1.rect.y) or (opponent2.rect.x, opponent2.rect.y)
         finish_pos = map.finish
 
+        #Activate expectimax agent to move according to opponent and finish location.
         _, best_move = minimax_agent.expectimax(player_pos, opponent_pos, finish_pos, minimax_agent.depth, True)
+        #If there is a best position then move the player to it.
         if best_move:
             player.rect.x, player.rect.y = best_move
-            pygame.time.delay(100)
+            pygame.time.delay(100) #Slows the visualisation of the search agent.
     #Draws out visualisation of the player_reflex_agent
     elif use_player_reflex_agent:
+        #Update position of playerReflexAgent based on the opponents.
         playerReflexAgent.update([opponent1, opponent2])
+        #Draw the playerReflexAgent on the screen.
         screen.blit(playerReflexAgent.surf, playerReflexAgent.rect)
-        pygame.time.delay(100)
+        pygame.time.delay(100) #Slows the visualisation of the search agent.
     else:
+        #Sets player interaction with opponents.
         player.update(key, opponent1)
         player.update(key, opponent2)
+    
+    #Sets behaviours for the opponents as well as targets for them.
     opponent1.update_target([player, playerReflexAgent])
     opponent2.update_random(player)
 
+    #Draw out visualisation of opponents and player on screen.
     screen.blit(player.surf, player.rect)
     screen.blit(opponent1.surf, opponent1.rect)
     screen.blit(opponent2.surf, opponent2.rect)
     
+    #Refreshes the display
     pygame.display.flip()
 
+#Quits pygame
 pygame.quit()
     
     
