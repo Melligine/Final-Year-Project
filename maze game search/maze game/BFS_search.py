@@ -5,11 +5,25 @@ player = Player(map)
 map = Map()
 Line = 30
 
+"""
+BFS_Search class contains 2 functions, one of which is to search for the path from the start to the finish using the BFS algorithm and the other function 
+is to search for the optimal path from the start to the finish using the BFS algorithm.
+"""
 class BFS_Search:
+    """
+    Initializes the start and finish points of the BFS algorithm.
+    """
     def __init__(self):
         self.start = None
         self.finish = None
+    
+    """
+    Performs the BFS algorithm to find the path from the start to the finish.
 
+    Params: map which is an instance of the map class.
+
+    Return: A list of coordinates which is the path the BFS algorithm took to reach the finish point.
+    """
     def bfs_Search(self, map):
         self.map = map
         explored = set()
@@ -45,6 +59,13 @@ class BFS_Search:
         self.start, self.finish = map.start_point()
         return explored
     
+    """
+    Performs a BFS search to find the optimal path from the start to the finish.
+
+    Params: map which is an instance of the map class.
+
+    Return: A list of coordinates which is the optimal path the BFS algorithm took to reach the finish point.
+    """
     def bfs_Optimal_Search(self, map):
         self.map = map
         explored = set()
