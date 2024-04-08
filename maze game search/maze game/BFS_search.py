@@ -7,7 +7,8 @@ Line = 30
 
 """
 BFS_Search class contains 2 functions, one of which is to search for the path from the start to the finish using the BFS algorithm and the other function 
-is to search for the optimal path from the start to the finish using the BFS algorithm.
+is to search for the optimal path from the start to the finish using the BFS algorithm. BFS is where you search every node on a level starting at the top 
+level of the tree and moving down level by level.
 """
 class BFS_Search:
     """

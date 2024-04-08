@@ -5,11 +5,26 @@ player = Player(map)
 map = Map()
 Line = 30
 
+"""
+DFS_Search class contains 2 functions, one of which is to search for the path from the start to the finish using the DFS algorithm and the other function 
+is to search for the optimal path from the start to the finish using the DFS algorithm. DFS is where you search deep into a branch and do not move to the next 
+branch until you have reached the end of the current branch.
+"""
 class DFS_Search:
+    """
+    Initializes the start and finish points of the DFS algorithm.
+    """
     def __init__(self):
         self.start = None
         self.finish = None
 
+    """
+    Performs the DFS algorithm to find the path from the start to the finish.
+
+    Params: map which is an instance of the map class.
+
+    Return: A list of coordinates which is the path the DFS algorithm took to reach the finish point.
+    """
     def dfs_Search(self, map):
         self.map = map
         explored = set()
@@ -45,6 +60,13 @@ class DFS_Search:
         self.start, self.finish = map.start_point()
         return explored
     
+    """
+    Performs a DFS search to find the optimal path from the start to the finish.
+
+    Params: map which is an instance of the map class.
+
+    Return: A list of coordinates which is the optimal path the DFS algorithm took to reach the finish point.
+    """
     def dfs_Optimal_Search(self, map):
         self.map = map
         self.start, self.finish = map.start_point()
