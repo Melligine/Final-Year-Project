@@ -37,7 +37,7 @@ screen = pygame.display.set_mode((Width, Height))
 BFS_search = BFS_Search()
 DFS_search = DFS_Search()
 Uniform_cost_search = Uniform_Cost_Search()
-A_star_search = A_Star_Search()
+A_star_search = A_Star_Search(map)
 running = True
 #Sets all algorithms and agents to false since they will be activated later.
 bfs_search = False
@@ -328,7 +328,7 @@ while running:
         A_star_search.start = map.start
         A_star_search.finish = map.finish
         #Executes the actual search algorithm for manhattan_a_star_search
-        manhattan_path = A_star_search.a_star_search_corners(A_star_search.manhattan_heuristic_function, map)
+        manhattan_path = A_star_search.a_star_Search(A_star_search.manhattan_heuristic_function, map, map.start)
         manhattan_a_star_search = False
         for position in manhattan_path:
             #Calculates centre of the block.
@@ -346,7 +346,7 @@ while running:
         A_star_search.start = map.start
         A_star_search.finish = map.finish
         #Executes the actual search algorithm for euclidean_a_star_search
-        euclidean_path = A_star_search.a_star_search_corners(A_star_search.euclidean_heuristic_function, map)
+        euclidean_path = A_star_search.a_star_Search(A_star_search.euclidean_heuristic_function, map, map.start)
         euclidean_a_star_search = False
         for position in euclidean_path:
             #Calculates centre of the block.

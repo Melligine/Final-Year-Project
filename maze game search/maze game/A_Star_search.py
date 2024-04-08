@@ -9,9 +9,9 @@ BFS_search = BFS_Search()
 Line = 30
 
 class A_Star_Search:
-    def __init__(self):
-        self.start = None
-        self.finish = None
+    def __init__(self, map):
+        self.map = map
+        self.start, self.finish = self.map.start_point()
 
     def manhattan_heuristic_function(self, currCell):
         x = currCell[0] - self.finish[0]
@@ -23,28 +23,28 @@ class A_Star_Search:
             return -x + y
         else:
             return -x - y
-        
+
     def euclidean_heuristic_function(self, currCell):
         x = currCell[0] - self.finish[0]
         y = currCell[1] - self.finish[1]
-        return ((x * x) + (y * y)) ** 0.5
-
-    def a_star_Search(self, heuristic_function, map):
+        return ((x ** 2) + (y ** 2)) ** 0.5
+    
+    def a_star_Search(self, heuristic_function, map, start):
         self.map = map
-        self.start, self.finish = map.start_point()
+        self.start = start
         explored = set()
         g_cost = {self.start: 0}
         directions = [(1, 0), (0, 1), (-1, 0), (0, -1)]
         heap = [(0 + heuristic_function(self.start), 0, self.start)]
         parents = {self.start: None}
-        
+
         while heap:
-            current_f_cost, curr_g_cost, currCell = heapq.heappop(heap)
+            _, curr_g_cost, currCell = heapq.heappop(heap)
             if currCell in explored:
                 continue
-            
+
             explored.add(currCell)
-            
+
             if currCell == self.finish:
                 path = []
                 while currCell != self.start:
@@ -52,21 +52,20 @@ class A_Star_Search:
                     currCell = parents[currCell]
                 path.reverse()
                 return path
-            
+
             for direction in directions:
-                next_node = (currCell[0] + direction[0], 
-                             currCell[1] + direction[1])
-                
-                if not map.wall_collision(next_node[0], next_node[1]):
-                    next_g_cost = curr_g_cost + map.tile_cost(next_node[0], next_node[1])
+                next_node = (currCell[0] + direction[0] * self.map.Line, 
+                             currCell[1] + direction[1] * self.map.Line)
+
+                if not self.map.wall_collision(next_node[0], next_node[1]):
+                    next_g_cost = curr_g_cost + self.map.tile_cost(next_node[0], next_node[1])
                     if next_node not in g_cost or next_g_cost < g_cost[next_node]:
                         g_cost[next_node] = next_g_cost
-                        h_cost = heuristic_function(next_node)
-                        total_cost = next_g_cost + h_cost
-                        heapq.heappush(heap, (total_cost, next_g_cost, next_node))
+                        f_cost = next_g_cost + heuristic_function(next_node)
+                        heapq.heappush(heap, (f_cost, next_g_cost, next_node))
                         parents[next_node] = currCell
 
-        return [] 
+        return []
     
     def a_star_search_corners(self, heuristic_function, map):
         self.map = map
@@ -96,7 +95,7 @@ class A_Star_Search:
         self.start, self.finish = map.start_point()
         print(f"CORNER PATH = {corners_path}")
         return corners_path
-    
+
     def a_star_search_food(self, heuristic_function):
         untouched = set()
         for y in range(len(map.current_map)):
@@ -106,17 +105,25 @@ class A_Star_Search:
 
         visited_cells = set()
         self.start, _ = map.start_point()
+        paths = []
 
         while untouched:
-            self.finish = untouched.pop()
-            path = self.a_star_Search(heuristic_function)
+            closest_tile, min_dist = None, float('inf')
+            for pos in untouched:
+                distance = heuristic_function(pos)
+                if distance < min_dist:
+                    closest_tile, min_dist = pos, distance
+
+            self.finish = closest_tile
+            path = self.a_star_Search(heuristic_function, self.map, self.start)
+            paths.extend(path)
+            self.start = path[-1]
             for step in path:
                 visited_cells.add(step)
                 if step in untouched:
                     untouched.remove(step)
 
-        self.start, self.finish = map.start_point()
-        return visited_cells
+        return paths
     
     def greedy_search(self, heuristic_function):
         explored = set()
