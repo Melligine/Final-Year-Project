@@ -240,140 +240,192 @@ while running:
     #gets the keys pressed by the user.
     key = pygame.key.get_pressed()
 
+    #Draws out the visualisation of the search algorithms for the user to see.
+    #Draws out visualisation of bfs_search
     if bfs_search:
+        #Initializes the start and finish points of the map.
         map.start_point()
         BFS_search.start = map.start
         BFS_search.finish = map.finish
+        #Executes the actual search algorithm for bfs_search
         bfs_path = BFS_search.bfs_Search(map)
         bfs_search = False
         for position in bfs_path:
+            #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
             screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
-            screen.blit(player.surf, player.rect)
-            pygame.display.flip()
-            pygame.time.delay(100)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(100) #Slows the visualisation of the algorithm
+    #Draws out visualisation of the optimal version bfs_search
     elif bfs_optimal_search:
+        #Initializes the start and finish points of the map.
         map.start_point()
         BFS_search.start = map.start
         BFS_search.finish = map.finish
+        #Executes the actual search algorithm for bfs_optimal_search
         bfs_path = BFS_search.bfs_Optimal_Search(map)
         bfs_optimal_search = False
         for position in bfs_path:
+            #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
             screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
-            screen.blit(player.surf, player.rect)
-            pygame.display.flip()
-            pygame.time.delay(10)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(10) #Slows the visualisation of the algorithm
+    #Draws out visualisation of dfs_search
     elif dfs_search:
+        #Initializes the start and finish points of the map.
         map.start_point()
         DFS_search.start = map.start
         DFS_search.finish = map.finish
+        #Executes the actual search algorithm for dfs_search
         dfs_path = DFS_search.dfs_Search(map)
         dfs_search = False
         for position in dfs_path:
+            #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
             screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
-            screen.blit(player.surf, player.rect)
-            pygame.display.flip()
-            pygame.time.delay(100)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(100) #Slows the visualisation of the algorithm
+    #Draws out visualisation of uniform_cost_search
     elif uniform_cost_search:
+        #Initializes the start and finish points of the map.
         map.start_point()
         Uniform_cost_search.start = map.start
         Uniform_cost_search.finish = map.finish
+        #Executes the actual search algorithm for uniform_cost_search
         uniform_cost_path = Uniform_cost_search.uniform_cost_Search(map)
         uniform_cost_search = False
         for position in uniform_cost_path:
+            #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
             screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
-            screen.blit(player.surf, player.rect)
-            pygame.display.flip()
-            pygame.time.delay(5)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(5) #Slows the visualisation of the algorithm
+    #Draws out visualisation of manhattan_a_star_search
     elif manhattan_a_star_search:
+        #Initializes the start and finish points of the map.
         A_star_search.start = map.start
         A_star_search.finish = map.finish
+        #Executes the actual search algorithm for manhattan_a_star_search
         manhattan_path = A_star_search.a_star_search_corners(A_star_search.manhattan_heuristic_function, map)
         manhattan_a_star_search = False
         for position in manhattan_path:
+            #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
             screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
-            screen.blit(player.surf, player.rect)
-            pygame.display.flip()
-            pygame.time.delay(5)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(5) #Slows the visualisation of the algorithm
+    #Draws out visualisation of euclidean_a_star_search
     elif euclidean_a_star_search:
+        #Initializes the start and finish points of the map.
         A_star_search.start = map.start
         A_star_search.finish = map.finish
+        #Executes the actual search algorithm for euclidean_a_star_search
         euclidean_path = A_star_search.a_star_search_corners(A_star_search.euclidean_heuristic_function, map)
         euclidean_a_star_search = False
         for position in euclidean_path:
+            #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
             screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
-            screen.blit(player.surf, player.rect)
-            pygame.display.flip()
-            pygame.time.delay(5)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(5) #Slows the visualisation of the algorithm
+    #Draws out visualisation of manhattan_a_star_search_food
     elif manhattan_a_star_search_food:
+        #Initializes the start and finish points of the map.
         A_star_search.start = map.start
         A_star_search.finish = map.finish
+        #Executes the actual search algorithm for manhattan_a_star_search_food
         manhattan_food_path = A_star_search.a_star_search_food(A_star_search.manhattan_heuristic_function)
         manhattan_a_star_search_food = False
         for position in manhattan_food_path:
+             #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
             screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
-            screen.blit(player.surf, player.rect)
-            pygame.display.flip()
-            pygame.time.delay(5)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(5) #Slows the visualisation of the algorithm
+    #Draws out visualisation of euclidean_a_star_search_food
     elif euclidean_a_star_search_food:
+        #Initializes the start and finish points of the map.
         A_star_search.start = map.start
         A_star_search.finish = map.finish
+        #Executes the actual search algorithm for euclidean_a_star_search_food
         euclidean_food_path = A_star_search.a_star_search_food(A_star_search.euclidean_heuristic_function)
         euclidean_a_star_search_food = False
         for position in euclidean_food_path:
+            #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
             screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
-            screen.blit(player.surf, player.rect)
-            pygame.display.flip()
-            pygame.time.delay(5)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(5) #Slows the visualisation of the algorithm
+    #Draws out visualisation of manhattan_greedy_search
     elif manhattan_greedy_search:
+        #Initializes the start and finish points of the map.
         A_star_search.start = map.start
         A_star_search.finish = map.finish
+        #Executes the actual search algorithm for manhattan_greedy_search
         manhattan_greedy_path = A_star_search.greedy_search(A_star_search.manhattan_heuristic_function)
         manhattan_greedy_search = False
         for position in manhattan_greedy_path:
+            #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
             screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
-            screen.blit(player.surf, player.rect)
-            pygame.display.flip()
-            pygame.time.delay(5)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(5) #Slows the visualisation of the algorithm
+    #Draws out visualisation of euclidean_greedy_search
     elif euclidean_greedy_search:
+        #Initializes the start and finish points of the map.
         A_star_search.start = map.start
         A_star_search.finish = map.finish
+        #Executes the actual search algorithm for euclidean_greedy_search
         euclidean_greedy_path = A_star_search.greedy_search(A_star_search.euclidean_heuristic_function)
         euclidean_greedy_search = False
         for position in euclidean_greedy_path:
+            #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
             screen.fill(Green, player.rect)
             player.rect.center = (block_centre_x, block_centre_y)
-            screen.blit(player.surf, player.rect)
-            pygame.display.flip()
-            pygame.time.delay(5)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(5) #Slows the visualisation of the algorithm
+    #Draws out visualisation of the minimax_search_agent
     elif minimax_search_agent:
         player_pos = (player.rect.x, player.rect.y)
         opponent_pos = (opponent1.rect.x, opponent1.rect.y) or (opponent2.rect.x, opponent2.rect.y)
@@ -383,6 +435,7 @@ while running:
         if best_move:
             player.rect.x, player.rect.y = best_move
             pygame.time.delay(100)
+    #Draws out visualisation of the alpha_beta_pruning_agent
     elif alpha_beta_pruning_agent:
         player_pos = (player.rect.x, player.rect.y)
         opponent_pos = (opponent1.rect.x, opponent1.rect.y) or (opponent2.rect.x, opponent2.rect.y)
@@ -394,6 +447,7 @@ while running:
         if best_move:
             player.rect.x, player.rect.y = best_move
             pygame.time.delay(100)
+    #Draws out visualisation of the expectimax_agent
     elif expectimax_agent:
         player_pos = (player.rect.x, player.rect.y)
         opponent_pos = (opponent1.rect.x, opponent1.rect.y) or (opponent2.rect.x, opponent2.rect.y)
@@ -403,6 +457,7 @@ while running:
         if best_move:
             player.rect.x, player.rect.y = best_move
             pygame.time.delay(100)
+    #Draws out visualisation of the player_reflex_agent
     elif use_player_reflex_agent:
         playerReflexAgent.update([opponent1, opponent2])
         screen.blit(playerReflexAgent.surf, playerReflexAgent.rect)
