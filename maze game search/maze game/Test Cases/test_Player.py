@@ -11,6 +11,9 @@ pygame.display.set_mode((1, 1))
 Mock class to simulate the opponent
 """
 class MockOpponent:
+    """
+    initialise the opponent
+    """
     def __init__(self):
         self.rect = pygame.Rect(0, 0, 10, 10)
 

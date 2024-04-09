@@ -56,3 +56,4 @@ class Uniform_Cost_Search:
                         parents[childCell] = total_cost, currCell
             
         self.start, self.finish = map.start_point()
+        return path

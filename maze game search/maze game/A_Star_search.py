@@ -8,11 +8,20 @@ map = Map()
 BFS_search = BFS_Search()
 Line = 30
 
+"""
+A_Star_Search class contains multiple search algorithms which are different forms of A* search.
+"""
 class A_Star_Search:
+    """
+    Initializes the start and finish points of the A* algorithm.
+    """
     def __init__(self, map):
         self.map = map
         self.start, self.finish = self.map.start_point()
 
+    """
+    Calculates the manhattan heuristic value of the current cell.
+    """
     def manhattan_heuristic_function(self, currCell):
         x = currCell[0] - self.finish[0]
         y = currCell[1] - self.finish[1]
@@ -23,12 +32,18 @@ class A_Star_Search:
             return -x + y
         else:
             return -x - y
-
+        
+    """
+    Calculates the euclidean heuristic value of the current cell.
+    """
     def euclidean_heuristic_function(self, currCell):
         x = currCell[0] - self.finish[0]
         y = currCell[1] - self.finish[1]
         return ((x ** 2) + (y ** 2)) ** 0.5
     
+    """
+    Performs the A* algorithm to find the path from the start to the finish using one of the 2 heuristic functions..
+    """
     def a_star_Search(self, heuristic_function, map, start):
         self.map = map
         self.start = start
@@ -67,6 +82,9 @@ class A_Star_Search:
 
         return []
     
+    """
+    Performs the A* algorithm to find the path from the start to the finish while touching all 4 corners using one of the heuristic functions.
+    """
     def a_star_search_corners(self, heuristic_function, map):
         self.map = map
         corners_touched = set()
@@ -95,7 +113,10 @@ class A_Star_Search:
         self.start, self.finish = map.start_point()
         print(f"CORNER PATH = {corners_path}")
         return corners_path
-
+    
+    """
+    Performs the A* algorithm to find the path from the start to the finish while touching all food tiles using one of the heuristic functions.
+    """
     def a_star_search_food(self, heuristic_function):
         untouched = set()
         for y in range(len(map.current_map)):
@@ -125,6 +146,9 @@ class A_Star_Search:
 
         return paths
     
+    """
+    Performs greedy search using one of the heuristic functions defined.
+    """
     def greedy_search(self, heuristic_function):
         explored = set()
         heap = [(0, self.start)]
@@ -147,6 +171,9 @@ class A_Star_Search:
 
         return path
     
+    """
+    Performs greedy search to find the optimal path from the start to the finish using one of the heuristic functions defined.
+    """
     def greedy_search_optimal(self, heuristic_function):
         explored = set()
         heap = [(heuristic_function(self.start), self.start)]
