@@ -9,6 +9,7 @@ from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN,
 from A_Star_search import A_Star_Search
 from reflexAgentPlayer import PlayerReflexAgent
 from minimax_Search_Agent import MinimaxSearchAgent
+from Greedy_search import Greedy_Search
 
 #Initalizes pygame
 pygame.init()
@@ -38,22 +39,29 @@ BFS_search = BFS_Search()
 DFS_search = DFS_Search()
 Uniform_cost_search = Uniform_Cost_Search()
 A_star_search = A_Star_Search(map)
+Greedy_search = Greedy_Search(map)
 running = True
 #Sets all algorithms and agents to false since they will be activated later.
 bfs_search = False
 dfs_search = False
 uniform_cost_search = False
 bfs_optimal_search = False
+dfs_optimal_search = False
 manhattan_a_star_search = False
 euclidean_a_star_search = False
+manhattan_a_star_corners_search = False
+euclidean_a_star_corners_search = False
 manhattan_a_star_search_food = False
 euclidean_a_star_search_food = False
 manhattan_greedy_search = False
 euclidean_greedy_search = False
+manhattan_greedy_optimal_search = False
+euclidean_greedy_optimal_search = False
 minimax_search_agent = False
 alpha_beta_pruning_agent = False
 expectimax_agent = False
 use_player_reflex_agent = False
+
 
 #Updates the start and finish points of each algorithm after switching betwen maps.
 def update_search_algorithms(map):
@@ -416,10 +424,10 @@ while running:
     #Draws out visualisation of manhattan_greedy_search
     elif manhattan_greedy_search:
         #Initializes the start and finish points of the map.
-        A_star_search.start = map.start
-        A_star_search.finish = map.finish
+        Greedy_search.start = map.start
+        Greedy_search.finish = map.finish
         #Executes the actual search algorithm for manhattan_greedy_search
-        manhattan_greedy_path = A_star_search.greedy_search(A_star_search.manhattan_heuristic_function)
+        manhattan_greedy_path = Greedy_search.greedy_search(Greedy_search.manhattan_heuristic_function)
         manhattan_greedy_search = False
         for position in manhattan_greedy_path:
             #Calculates centre of the block.
@@ -434,10 +442,10 @@ while running:
     #Draws out visualisation of euclidean_greedy_search
     elif euclidean_greedy_search:
         #Initializes the start and finish points of the map.
-        A_star_search.start = map.start
-        A_star_search.finish = map.finish
+        Greedy_search.start = map.start
+        Greedy_search.finish = map.finish
         #Executes the actual search algorithm for euclidean_greedy_search
-        euclidean_greedy_path = A_star_search.greedy_search(A_star_search.euclidean_heuristic_function)
+        euclidean_greedy_path =Greedy_search.greedy_search(Greedy_search.euclidean_heuristic_function)
         euclidean_greedy_search = False
         for position in euclidean_greedy_path:
             #Calculates centre of the block.
