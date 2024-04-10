@@ -4,7 +4,7 @@ import random
 from A_Star_search import A_Star_Search
 
 map = Map()
-A_star_search = A_Star_Search(map)
+A_star_search = A_Star_Search()
 Line = 30
 
 """

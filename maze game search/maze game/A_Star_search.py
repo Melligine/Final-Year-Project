@@ -9,11 +9,14 @@ BFS_search = BFS_Search()
 Line = 30
 
 """
-A_Star_Search class contains multiple search algorithms which are different forms of A* search.
+A_Star_Search class contains multiple search algorithms which are different forms of A* search which find paths in different
+such regular A*, A* that touches all 4 corners and A* that touches all tiles in the maze.
 """
 class A_Star_Search:
     """
     Initializes the start and finish points of the A* algorithm.
+
+    Params: map which is an instance of the map class.
     """
     def __init__(self, map):
         self.map = map
@@ -21,6 +24,10 @@ class A_Star_Search:
 
     """
     Calculates the manhattan heuristic value of the current cell.
+
+    Params:currCell (tuple) which is the current cell with coordinates x, y
+
+    Returns: int which is the manhattan distance from the current cell to the finish tile.
     """
     def manhattan_heuristic_function(self, currCell):
         x = currCell[0] - self.finish[0]
@@ -35,6 +42,10 @@ class A_Star_Search:
         
     """
     Calculates the euclidean heuristic value of the current cell.
+
+    Params:currCell (tuple) which is the current cell with coordinates x, y
+
+    Returns: float which is the euclidean distance from the current cell to the finish tile.
     """
     def euclidean_heuristic_function(self, currCell):
         x = currCell[0] - self.finish[0]
@@ -42,7 +53,12 @@ class A_Star_Search:
         return ((x ** 2) + (y ** 2)) ** 0.5
     
     """
-    Performs the A* algorithm to find the path from the start to the finish using one of the 2 heuristic functions..
+    Performs the A* algorithm to find the path from the start to the finish using one of the 2 heuristic functions.
+
+    Params: heuristic_function (tuple) which is the heuristic function used to calculate the value of each cell,
+            map which is an instance of the map class, start which is the starting point of the algorithm.
+
+    Returns: A list of coordinates which is the path the A* algorithm took to reach the finish point.
     """
     def a_star_Search(self, heuristic_function, map, start):
         self.map = map
@@ -84,6 +100,11 @@ class A_Star_Search:
     
     """
     Performs the A* algorithm to find the path from the start to the finish while touching all 4 corners using one of the heuristic functions.
+
+    Params: heuristic_function (tuple) which is the heuristic function used to calculate the value of each cell,
+            map which is an instance of the map class.
+        
+    Returns: list of coordinates which is the path the A* algorithm took to reach the finish point while touching all 4 corners.
     """
     def a_star_search_corners(self, heuristic_function, map):
         self.map = map
@@ -116,8 +137,13 @@ class A_Star_Search:
     
     """
     Performs the A* algorithm to find the path from the start to the finish while touching all food tiles using one of the heuristic functions.
+
+    Params: heuristic_function (tuple) which is the heuristic function used to calculate the value of each cell.
+
+    Returns: A tuple of coordinates which is the path the A* algorithm took to touch all food tiles.
     """
-    def a_star_search_food(self, heuristic_function):
+    def a_star_search_food(self, heuristic_function, map):
+        self.map = map
         untouched = set()
         for y in range(len(map.current_map)):
             for x in range(len(map.current_map[0])):

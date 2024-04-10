@@ -9,11 +9,13 @@ BFS_search = BFS_Search()
 Line = 30
 
 """
-A_Star_Search class contains multiple search algorithms which are different forms of A* search.
+Greedy_Search class contains 2 functions, one of which is to touch all tiles in the maze while the other is to find the most optimal path from start to finish.
 """
 class Greedy_Search:
     """
-    Initializes the start and finish points of the A* algorithm.
+    Initializes the start and finish points of the Greedy Search algorithm.
+
+    Params: map which is an instance of the map class.
     """
     def __init__(self, map):
         self.map = map
@@ -21,6 +23,10 @@ class Greedy_Search:
 
     """
     Calculates the manhattan heuristic value of the current cell.
+
+    Params:currCell (tuple) which is the current cell with coordinates x, y
+
+    Returns: int which is the manhattan distance from the current cell to the finish tile.
     """
     def manhattan_heuristic_function(self, currCell):
         x = currCell[0] - self.finish[0]
@@ -35,6 +41,10 @@ class Greedy_Search:
         
     """
     Calculates the euclidean heuristic value of the current cell.
+
+    Params:currCell (tuple) which is the current cell with coordinates x, y
+
+    Returns: float which is the euclidean distance from the current cell to the finish tile.
     """
     def euclidean_heuristic_function(self, currCell):
         x = currCell[0] - self.finish[0]
@@ -43,8 +53,13 @@ class Greedy_Search:
     
     """
     Performs greedy search using one of the heuristic functions defined.
+
+    Params: heuristic_function (tuple) which is the heuristic function used to calculate the value of each cell.
+
+    Returns: A list of coordinates which is the path the greedy search algorithm took to touch all tiles.
     """
-    def greedy_search(self, heuristic_function):
+    def greedy_search(self, heuristic_function, map):
+        self.map = map
         explored = set()
         heap = [(0, self.start)]
         parents = {self.start: None}
@@ -68,8 +83,13 @@ class Greedy_Search:
     
     """
     Performs greedy search to find the optimal path from the start to the finish using one of the heuristic functions defined.
+
+    Params: heuristic_function (tuple) which is the heuristic function used to calculate the value of each cell.
+
+    Returns: A list of coordinates which is the path that that the greedy optimal search took get from start to finish.
     """
-    def greedy_search_optimal(self, heuristic_function):
+    def greedy_search_optimal(self, heuristic_function, map):
+        self.map = map
         explored = set()
         heap = [(heuristic_function(self.start), self.start)]
         parents = {self.start: None}

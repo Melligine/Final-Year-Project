@@ -391,7 +391,7 @@ while running:
         A_star_search.start = map.start
         A_star_search.finish = map.finish
         #Executes the actual search algorithm for manhattan_a_star_search_food
-        manhattan_food_path = A_star_search.a_star_search_food(A_star_search.manhattan_heuristic_function)
+        manhattan_food_path = A_star_search.a_star_search_food(A_star_search.manhattan_heuristic_function, map)
         manhattan_a_star_search_food = False
         for position in manhattan_food_path:
              #Calculates centre of the block.
@@ -409,7 +409,7 @@ while running:
         A_star_search.start = map.start
         A_star_search.finish = map.finish
         #Executes the actual search algorithm for euclidean_a_star_search_food
-        euclidean_food_path = A_star_search.a_star_search_food(A_star_search.euclidean_heuristic_function)
+        euclidean_food_path = A_star_search.a_star_search_food(A_star_search.euclidean_heuristic_function, map)
         euclidean_a_star_search_food = False
         for position in euclidean_food_path:
             #Calculates centre of the block.
@@ -427,7 +427,7 @@ while running:
         Greedy_search.start = map.start
         Greedy_search.finish = map.finish
         #Executes the actual search algorithm for manhattan_greedy_search
-        manhattan_greedy_path = Greedy_search.greedy_search(Greedy_search.manhattan_heuristic_function)
+        manhattan_greedy_path = Greedy_search.greedy_search(Greedy_search.manhattan_heuristic_function, map)
         manhattan_greedy_search = False
         for position in manhattan_greedy_path:
             #Calculates centre of the block.
@@ -445,7 +445,7 @@ while running:
         Greedy_search.start = map.start
         Greedy_search.finish = map.finish
         #Executes the actual search algorithm for euclidean_greedy_search
-        euclidean_greedy_path =Greedy_search.greedy_search(Greedy_search.euclidean_heuristic_function)
+        euclidean_greedy_path =Greedy_search.greedy_search(Greedy_search.euclidean_heuristic_function, map)
         euclidean_greedy_search = False
         for position in euclidean_greedy_path:
             #Calculates centre of the block.

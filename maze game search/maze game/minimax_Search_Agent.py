@@ -48,6 +48,9 @@ class MinimaxSearchAgent:
         else:
             return False
         
+    """
+    Gets the successor states of the current player position.
+    """    
     def get_successor(self, pos):
         directions = [(0, -30), (0, 30), (-30, 0), (30, 0)]
         successors = []
