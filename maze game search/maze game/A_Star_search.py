@@ -32,13 +32,7 @@ class A_Star_Search:
     def manhattan_heuristic_function(self, currCell):
         x = currCell[0] - self.finish[0]
         y = currCell[1] - self.finish[1]
-        
-        if x > 0:
-            return x + y
-        elif y > 0:
-            return -x + y
-        else:
-            return -x - y
+        return abs(x) + abs(y)
         
     """
     Calculates the euclidean heuristic value of the current cell.

@@ -90,10 +90,12 @@ class DFS_Search:
                 return path_pos
 
             explored.add(currCell)
+            
             for direction in directions:
                 childCell = (currCell[0] + direction[0], 
                              currCell[1] + direction[1])
-                childCell_pos = (childCell[0] * Line, childCell[1] * Line)
+                childCell_pos = (childCell[0] * Line, 
+                                 childCell[1] * Line)
 
                 if not map.wall_collision(childCell_pos[0], childCell_pos[1]) and childCell not in explored and childCell not in stack:
                     if childCell not in explored:
