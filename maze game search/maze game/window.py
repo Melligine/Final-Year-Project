@@ -120,31 +120,6 @@ while running:
                 map.update_map(current_map)
                 player.update_map(map)
                 update_search_algorithms(map)
-            #Allows the user to be able to activate different search agents within the maze.
-            #activates minimax_search_agent
-            elif event.key == K_h:
-                minimax_search_agent = True
-                use_player_reflex_agent = False
-                alpha_beta_pruning_agent = False
-                expectimax_agent = False
-            #activates alpha_beta_pruning_agent
-            elif event.key == K_j:
-                alpha_beta_pruning_agent = True
-                minimax_search_agent = False
-                use_player_reflex_agent = False
-                expectimax_agent = False
-            #activates expectimax_agent
-            elif event.key == K_k:
-                expectimax_agent = True
-                alpha_beta_pruning_agent = False
-                minimax_search_agent = False
-                use_player_reflex_agent = False
-            #activates player_reflex_agent
-            elif event.key == K_l:
-                use_player_reflex_agent = True
-                minimax_search_agent = False
-                alpha_beta_pruning_agent = False
-                expectimax_agent = False
 
     #Screen that says "you lose" when you touch an opponent which then resets you back to the start point.
     collision1 = player.rect.colliderect(opponent1.rect)
