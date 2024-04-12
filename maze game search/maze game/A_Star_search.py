@@ -108,14 +108,13 @@ class A_Star_Search:
         corners_path = []
 
         while corners_touched != corners:
-            #print(f"Corners touched: {corners_touched}, Total corners: {corners}")
             next_corner =  None
             next_path = None
             for corner in corners:
                 if corner not in corners_touched:
                     self.finish = corner
                     self.start = currCell_corners
-                    path = self.a_star_Search(heuristic_function, map)
+                    path = self.a_star_Search(heuristic_function, map, self.start)
                     if next_path is None or len(path) < len(next_path):
                         next_path = path
                         next_corner = corner
