@@ -126,7 +126,6 @@ class A_Star_Search:
                 currCell_corners = next_corner
 
         self.start, self.finish = map.start_point()
-        print(f"CORNER PATH = {corners_path}")
         return corners_path
     
     """
