@@ -67,7 +67,7 @@ key_action_map = {
     K_2: 'bfs_optimal_search',
     K_3: 'dfs_search',
     K_4: 'dfs_optimal_search',
-    K_5: 'euclidean_a_star_search',
+    K_5: 'manhattan_a_star_search',
     K_6: 'euclidean_a_star_search',
     K_7: 'manhattan_a_star_corners_search',
     K_8: 'euclidean_a_star_corners_search',
@@ -322,7 +322,7 @@ while running:
         A_star_search.start = map.start
         A_star_search.finish = map.finish
         #Executes the actual search algorithm for manhattan_a_star_sear9ch_corners
-        manhattan_corners_path = A_star_search.a_star_search_corners(A_star_search.manhattan_heuristic_function, map, map.start)
+        manhattan_corners_path = A_star_search.a_star_search_corners(A_star_search.manhattan_heuristic_function, map)
         manhattan_a_star_corners_search = False
         for position in manhattan_corners_path:
             #Calculates centre of the block.
@@ -340,7 +340,7 @@ while running:
         A_star_search.start = map.start
         A_star_search.finish = map.finish
         #Executes the actual search algorithm for euclidean_a_star_search_corners
-        euclidean_corners_path = A_star_search.a_star_search_corners(A_star_search.euclidean_heuristic_function, map, map.start)
+        euclidean_corners_path = A_star_search.a_star_search_corners(A_star_search.euclidean_heuristic_function, map)
         euclidean_a_star_corners_search = False
         for position in euclidean_corners_path:
             #Calculates centre of the block.
