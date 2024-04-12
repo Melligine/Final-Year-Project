@@ -289,7 +289,7 @@ while running:
             player.rect.center = (block_centre_x, block_centre_y)
             screen.blit(player.surf, player.rect) #Updates the players position visually
             pygame.display.flip() #Refreshes the display
-            pygame.time.delay() #Slows the visualisation of the algorithm
+            pygame.time.delay(100) #Slows the visualisation of the algorithm
                 #Draws out visualisation of manhattan_a_star_search
     #Draws out visualisation of manhattan_a_star_search_corners
     elif manhattan_a_star_corners_search:
