@@ -5,7 +5,7 @@ from Maps import Map
 from BFS_search import BFS_Search
 from DFS_search import DFS_Search
 from Uniform_cost_search import Uniform_Cost_Search
-from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN, K_i, K_o, K_p, K_0, K_m, K_l, K_n, K_h, K_j, K_k)
+from pygame.locals import (K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, KEYDOWN, K_0, K_y, K_u, K_i, K_o, K_p, K_h, K_j, K_k, K_l, K_b, K_n, K_m)
 from A_Star_search import A_Star_Search
 from reflexAgentPlayer import PlayerReflexAgent
 from minimax_Search_Agent import MinimaxSearchAgent
@@ -44,9 +44,9 @@ running = True
 #Sets all algorithms and agents to false since they will be activated later.
 bfs_search = False
 dfs_search = False
-uniform_cost_search = False
 bfs_optimal_search = False
 dfs_optimal_search = False
+uniform_cost_search = False
 manhattan_a_star_search = False
 euclidean_a_star_search = False
 manhattan_a_star_corners_search = False
@@ -62,6 +62,27 @@ alpha_beta_pruning_agent = False
 expectimax_agent = False
 use_player_reflex_agent = False
 
+key_action_map = {
+    K_1: 'bfs_search',
+    K_2: 'bfs_optimal_search',
+    K_3: 'dfs_search',
+    K_4: 'dfs_optimal_search',
+    K_5: 'euclidean_a_star_search',
+    K_6: 'euclidean_a_star_search',
+    K_7: 'manhattan_a_star_corners_search',
+    K_8: 'euclidean_a_star_corners_search',
+    K_9: 'manhattan_a_star_search_food',
+    K_0: 'euclidean_a_star_search_food',
+    K_y: 'uniform_cost_search',
+    K_u: 'manhattan_greedy_search',
+    K_i: 'euclidean_greedy_search',
+    K_o: 'manhattan_greedy_optimal_search',
+    K_p: 'euclidean_greedy_optimal_search',
+    K_h: 'minimax_search_agent',
+    K_j: 'alpha_beta_pruning_agent',
+    K_k: 'expectimax_agent',
+    K_l: 'use_player_reflex_agent'
+}
 
 #Updates the start and finish points of each algorithm after switching betwen maps.
 def update_search_algorithms(map):
@@ -77,134 +98,24 @@ while running:
             running = False
         #Allows the user to be able to press certain buttons which do certain things.
         if event.type == KEYDOWN:
-            #Allows user to activate different search algorithms by pressing certain keys.
-            #Activates bfs_search
-            if event.key == K_1:
-                bfs_search = True
-                dfs_search = False
-                uniform_cost_search = False
-                a_star_search = False
-                bfs_optimal_search = False
-                manhattan_a_star_search_food = False
-                euclidean_a_star_search_food = False
-                manhattan_greedy_search = False
-                euclidean_greedy_search = False
-            #Activates dfs_search
-            elif event.key == K_2:
-                dfs_search = True
-                bfs_search = False
-                uniform_cost_search = False
-                a_star_search = False
-                bfs_optimal_search = False
-                manhattan_a_star_search_food = False
-                euclidean_a_star_search_food = False
-                manhattan_greedy_search = False
-                euclidean_greedy_search = False
-            #Activates uniform_cost_search
-            elif event.key == K_3:
-                uniform_cost_search = True
-                dfs_search = False
-                bfs_search = False
-                a_star_search = False
-                bfs_optimal_search = False
-                manhattan_a_star_search_food = False
-                euclidean_a_star_search_food = False
-                manhattan_greedy_search = False
-                euclidean_greedy_search = False
-            #Activates manhattan_a_star_search
-            elif event.key == K_4:
-                manhattan_a_star_search = True
-                euclidean_a_star_search = False
-                uniform_cost_search = False
-                dfs_search = False
-                bfs_search = False
-                bfs_optimal_search = False
-                manhattan_a_star_search_food = False
-                euclidean_a_star_search_food = False
-                manhattan_greedy_search = False
-                euclidean_greedy_search = False
-            #Activates euclidean_a_star_search
-            elif event.key == K_5:
-                euclidean_a_star_search = True
-                manhattan_a_star_search = False
-                uniform_cost_search = False
-                dfs_search = False
-                bfs_search = False
-                bfs_optimal_search = False
-                manhattan_a_star_search_food = False
-                euclidean_a_star_search_food = False
-                manhattan_greedy_search = False
-                euclidean_greedy_search = False
-            #Activates manhattan_a_star_search_food
-            elif event.key == K_6:
-                manhattan_a_star_search_food = True
-                euclidean_a_star_search_food = False
-                euclidean_a_star_search = False
-                manhattan_a_star_search = False
-                uniform_cost_search = False
-                dfs_search = False
-                bfs_search = False
-                bfs_optimal_search = False
-                manhattan_greedy_search = False
-                euclidean_greedy_search = False
-            #Activates euclidean_a_star_search_food
-            elif event.key == K_7:
-                euclidean_a_star_search_food = True
-                manhattan_a_star_search_food = False
-                euclidean_a_star_search = False
-                manhattan_a_star_search = False
-                uniform_cost_search = False
-                dfs_search = False
-                bfs_search = False
-                bfs_optimal_search = False
-                manhattan_greedy_search = False
-                euclidean_greedy_search = False
-            #Activates manhattan_greedy_search
-            elif event.key == K_8:
-                manhattan_greedy_search = True
-                euclidean_greedy_search = False
-                euclidean_a_star_search_food = False
-                manhattan_a_star_search_food = False
-                euclidean_a_star_search = False
-                manhattan_a_star_search = False
-                uniform_cost_search = False
-                dfs_search = False
-                bfs_search = False
-                bfs_optimal_search = False
-            #Activates euclidean_greedy_search
-            elif event.key == K_9:
-                manhattan_greedy_search = False
-                euclidean_greedy_search = True
-                euclidean_a_star_search_food = False
-                manhattan_a_star_search_food = False
-                euclidean_a_star_search = False
-                manhattan_a_star_search = False
-                uniform_cost_search = False
-                dfs_search = False
-                bfs_search = False
-                bfs_optimal_search = False
-            #Activates the optimal version of bfs_search
-            elif event.key == K_0:
-                bfs_optimal_search = True
-                a_star_search = False
-                uniform_cost_search = False
-                dfs_search = False
-                bfs_search = False
+            if event.key in key_action_map:
+                # Set the corresponding variable to True
+                globals()[key_action_map[event.key]] = True
             #Allows the user to be able to switch between different map sizes.
             #switches to the small map
-            elif event.key == K_i:
+            elif event.key == K_b:
                 current_map = map.small_maze
                 map.update_map(current_map)
                 player.update_map(map)
                 update_search_algorithms(map)
             #switches to the medium map
-            elif event.key == K_o:
+            elif event.key == K_n:
                 current_map = map.medium_maze
                 map.update_map(current_map)
                 player.update_map(map)
                 update_search_algorithms(map)
             #switches to the large map
-            elif event.key == K_p:
+            elif event.key == K_m:
                 current_map = map.large_maze
                 map.update_map(current_map)
                 player.update_map(map)
@@ -299,9 +210,9 @@ while running:
         BFS_search.start = map.start
         BFS_search.finish = map.finish
         #Executes the actual search algorithm for bfs_optimal_search
-        bfs_path = BFS_search.bfs_Optimal_Search(map)
+        bfs_optimal_path = BFS_search.bfs_Optimal_Search(map)
         bfs_optimal_search = False
-        for position in bfs_path:
+        for position in bfs_optimal_path:
             #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
@@ -310,7 +221,7 @@ while running:
             player.rect.center = (block_centre_x, block_centre_y)
             screen.blit(player.surf, player.rect) #Updates the players position visually
             pygame.display.flip() #Refreshes the display
-            pygame.time.delay(10) #Slows the visualisation of the algorithm
+            pygame.time.delay(5) #Slows the visualisation of the algorithm
     #Draws out visualisation of dfs_search
     elif dfs_search:
         #Initializes the start and finish points of the map.
@@ -321,6 +232,25 @@ while running:
         dfs_path = DFS_search.dfs_Search(map)
         dfs_search = False
         for position in dfs_path:
+            #Calculates centre of the block.
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(100) #Slows the visualisation of the algorithm
+    #Draws out visualisation of the optimal version of dfs_search
+    elif dfs_optimal_search:
+        #Initializes the start and finish points of the map.
+        map.start_point()
+        DFS_search.start = map.start
+        DFS_search.finish = map.finish
+        #Executes the actual search algorithm for the optimal version of dfs_search
+        dfs_optimal_path = DFS_search.dfs_Optimal_Search(map)
+        dfs_optimal_search = False
+        for position in dfs_optimal_path:
             #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
@@ -366,7 +296,7 @@ while running:
             player.rect.center = (block_centre_x, block_centre_y)
             screen.blit(player.surf, player.rect) #Updates the players position visually
             pygame.display.flip() #Refreshes the display
-            pygame.time.delay(5) #Slows the visualisation of the algorithm
+            pygame.time.delay(100) #Slows the visualisation of the algorithm
     #Draws out visualisation of euclidean_a_star_search
     elif euclidean_a_star_search:
         #Initializes the start and finish points of the map.
@@ -376,6 +306,43 @@ while running:
         euclidean_path = A_star_search.a_star_Search(A_star_search.euclidean_heuristic_function, map, map.start)
         euclidean_a_star_search = False
         for position in euclidean_path:
+            #Calculates centre of the block.
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay() #Slows the visualisation of the algorithm
+                #Draws out visualisation of manhattan_a_star_search
+    #Draws out visualisation of manhattan_a_star_search_corners
+    elif manhattan_a_star_corners_search:
+        #Initializes the start and finish points of the map.
+        A_star_search.start = map.start
+        A_star_search.finish = map.finish
+        #Executes the actual search algorithm for manhattan_a_star_sear9ch_corners
+        manhattan_corners_path = A_star_search.a_star_search_corners(A_star_search.manhattan_heuristic_function, map, map.start)
+        manhattan_a_star_corners_search = False
+        for position in manhattan_corners_path:
+            #Calculates centre of the block.
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(5) #Slows the visualisation of the algorithm
+    #Draws out visualisation of euclidean_a_star_search_corners
+    elif euclidean_a_star_corners_search:
+        #Initializes the start and finish points of the map.
+        A_star_search.start = map.start
+        A_star_search.finish = map.finish
+        #Executes the actual search algorithm for euclidean_a_star_search_corners
+        euclidean_corners_path = A_star_search.a_star_search_corners(A_star_search.euclidean_heuristic_function, map, map.start)
+        euclidean_a_star_corners_search = False
+        for position in euclidean_corners_path:
             #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
@@ -448,6 +415,42 @@ while running:
         euclidean_greedy_path =Greedy_search.greedy_search(Greedy_search.euclidean_heuristic_function, map)
         euclidean_greedy_search = False
         for position in euclidean_greedy_path:
+            #Calculates centre of the block.
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(5) #Slows the visualisation of the algorithm
+        #Draws out visualisation of manhattan_greedy_search
+    elif manhattan_greedy_optimal_search:
+        #Initializes the start and finish points of the map.
+        Greedy_search.start = map.start
+        Greedy_search.finish = map.finish
+        #Executes the actual search algorithm for manhattan_greedy_search
+        manhattan_greedy_optimal_path = Greedy_search.greedy_search_optimal(Greedy_search.manhattan_heuristic_function, map)
+        manhattan_greedy_optimal_search = False
+        for position in manhattan_greedy_optimal_path:
+            #Calculates centre of the block.
+            block_centre_x = (position[0] // Line) * Line + Line // 2
+            block_centre_y = (position[1] // Line) * Line + Line // 2
+            #displays the path of the algorithm in green.
+            screen.fill(Green, player.rect)
+            player.rect.center = (block_centre_x, block_centre_y)
+            screen.blit(player.surf, player.rect) #Updates the players position visually
+            pygame.display.flip() #Refreshes the display
+            pygame.time.delay(5) #Slows the visualisation of the algorithm
+    #Draws out visualisation of euclidean_greedy_search
+    elif euclidean_greedy_optimal_search:
+        #Initializes the start and finish points of the map.
+        Greedy_search.start = map.start
+        Greedy_search.finish = map.finish
+        #Executes the actual search algorithm for euclidean_greedy_search
+        euclidean_greedy_optimal_path = Greedy_search.greedy_search_optimal(Greedy_search.euclidean_heuristic_function, map)
+        euclidean_greedy_optimal_search = False
+        for position in euclidean_greedy_optimal_path:
             #Calculates centre of the block.
             block_centre_x = (position[0] // Line) * Line + Line // 2
             block_centre_y = (position[1] // Line) * Line + Line // 2
